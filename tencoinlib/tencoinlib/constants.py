@@ -64,12 +64,55 @@ OP_PUSHDATA2 = 0x4d
 
 DEVELOPER_ADDRESS = "TASH999uKBUFN1AqAkDjJ8dQqWbXw6G5bh"
 
-COND_FLAG_TIMELOCK = 0xC1
-COND_FLAG_HASHLOCK = 0xC2
+# ── Native Conditional Outputs (flag bytes 0xC1 .. 0xC5) ────────────────
+# The byte that follows the 8-byte value of an output is either one of these
+# flags or the first byte of a standard script-length varint. 0xC6..0xCF are
+# reserved: the node rejects any transaction that uses them.
+COND_FLAG_TIMELOCK = 0xC1             # C1: TIMELOCK
+COND_FLAG_HASHLOCK = 0xC2             # C2: HASHLOCK
+COND_FLAG_TIMELOCK_HASHLOCK = 0xC3    # C3: TIMELOCK + HASHLOCK
+COND_FLAG_HASHLOCK_EXPIRY = 0xC4      # C4: HASHLOCK + EXPIRY + REFUND
+COND_FLAG_FULL = 0xC5                 # C5: TIMELOCK + HASHLOCK + EXPIRY + REFUND
+
+# All flags the library can create, parse and spend.
+COND_FLAGS = (
+    COND_FLAG_TIMELOCK,
+    COND_FLAG_HASHLOCK,
+    COND_FLAG_TIMELOCK_HASHLOCK,
+    COND_FLAG_HASHLOCK_EXPIRY,
+    COND_FLAG_FULL,
+)
+
+# Flags 0xC6..0xCF are reserved for future conditional types (invalid today).
+COND_FLAG_RESERVED_RANGE = range(0xC6, 0xD0)
+
+# Human-readable names, exactly as the node reports them in `lock_type`.
+COND_TYPE_NAMES = {
+    COND_FLAG_TIMELOCK: "timelock",
+    COND_FLAG_HASHLOCK: "hashlock",
+    COND_FLAG_TIMELOCK_HASHLOCK: "timelock_hashlock",
+    COND_FLAG_HASHLOCK_EXPIRY: "hashlock_expiry_refund",
+    COND_FLAG_FULL: "timelock_hashlock_expiry_refund",
+}
 
 TIMELOCK_MODE_RESERVED = 0x00
 TIMELOCK_MODE_HEIGHT = 0x01
 TIMELOCK_MODE_TIMESTAMP = 0x02
+
+# lock_time / expiry_time travel as a uint64 but the node stores them in a signed
+# 64-bit column: anything above 2**63 - 1 is refused by the node.
+MAX_LOCK_TIME = 2 ** 63 - 1
+
+# Values below this are block heights, values at or above it are Unix timestamps
+# (the same threshold Bitcoin uses for nLockTime). The node's mempool policy for
+# C4/C5 refuses a timestamp typed into a height field and vice versa.
+LOCKTIME_THRESHOLD = 500_000_000
+
+# Spend zones reported by the node (`active_path`) and by this library.
+PATH_LOCKED = "locked"      # C1/C3/C5: current < lock_time, nothing can be spent
+PATH_REDEEM = "redeem"      # C4/C5: redeem owner + preimage
+PATH_REFUND = "refund"      # C4/C5: refund owner, no preimage
+PATH_OPEN = "open"          # C1/C2/C3: the single spend path is open
 
 # C2 HASHLOCK preimage size limits — consensus rules, not just convention.
 # Preimage must be raw bytes (text → UTF-8 → bytes before passing here).

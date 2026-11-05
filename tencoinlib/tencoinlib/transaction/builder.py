@@ -15,10 +15,16 @@ from ..constants import (
     HASHLOCK_MIN_PREIMAGE,
     HASHLOCK_MAX_PREIMAGE,
     HASHLOCK_HASH_SIZE,
+    LOCKTIME_THRESHOLD,
+    MAX_LOCK_TIME,
 )
-from .core import Transaction, TxIn, TxOut, TimelockTxOut, HashlockTxOut
+from .core import (
+    Transaction, TxIn, TxOut, TimelockTxOut, HashlockTxOut,
+    TimelockHashlockTxOut, HashlockExpiryTxOut, TimelockHashlockExpiryTxOut,
+)
 from .fee import FeeCalculator
 from .address import address_to_script, is_valid_address
+from .script import owner_script_kind
 
 
 class TransactionBuilderError(Exception):
@@ -37,6 +43,11 @@ class TransactionBuilder:
     - HASHLOCK conditional outputs (flag 0xC2) via add_hashlock_output()
       (creation/locking side; spending a HASHLOCK UTXO lives in
       transaction/hashlock.py)
+    - TIMELOCK + HASHLOCK outputs (flag 0xC3) via add_timelock_hashlock_output()
+    - HASHLOCK + EXPIRY + REFUND outputs (flag 0xC4) via add_hashlock_expiry_output()
+    - TIMELOCK + HASHLOCK + EXPIRY + REFUND outputs (flag 0xC5) via
+      add_timelock_hashlock_expiry_output()
+      (spending C1..C5 UTXOs lives in transaction/conditional.py)
     - OP_RETURN metadata outputs via op_return()
     - Automatic fee calculation (rate-based or fixed)
     - Change address handling with dust-limit enforcement
@@ -83,6 +94,23 @@ class TransactionBuilder:
     ...     amount=100_000_000,
     ...     secret_hash=bytes.fromhex("..."),
     ... )
+
+    C3 / C4 / C5 usage
+    ------------------
+    >>> # C3: spendable after block 200,000 AND only with the secret
+    >>> builder.add_timelock_hashlock_output(
+    ...     "tc1q...", 100_000_000, secret_hash=h, lock_height=200_000)
+
+    >>> # C4: the recipient can redeem (with the secret) up to block 300,000;
+    >>> # after that only the refund address can take the funds back
+    >>> builder.add_hashlock_expiry_output(
+    ...     "tc1q...", 100_000_000, refund_address="tc1q...",
+    ...     secret_hash=h, expiry_height=300_000)
+
+    >>> # C5: locked until 200,000, redeemable 200,000..300,000, refundable after
+    >>> builder.add_timelock_hashlock_expiry_output(
+    ...     "tc1q...", 100_000_000, refund_address="tc1q...",
+    ...     secret_hash=h, lock_height=200_000, expiry_height=300_000)
     """
 
     def __init__(self) -> None:
@@ -90,6 +118,9 @@ class TransactionBuilder:
         self.outputs:            List[Tuple[str, int]]  = []   # (address, amount)
         self.timelock_outputs:   List[TimelockTxOut]    = []   # pre-built TxOuts
         self.hashlock_outputs:   List[HashlockTxOut]    = []   # pre-built TxOuts
+        self.timelock_hashlock_outputs: List[TimelockHashlockTxOut]       = []  # C3
+        self.hashlock_expiry_outputs:   List[HashlockExpiryTxOut]         = []  # C4
+        self.full_conditional_outputs:  List[TimelockHashlockExpiryTxOut] = []  # C5
         self.op_return_outputs:  List[bytes]            = []   # raw payloads
 
         self.change_address: Optional[str] = None
@@ -384,6 +415,315 @@ class TransactionBuilder:
         return self
 
     # ------------------------------------------------------------------
+    # Shared validation for C3 / C4 / C5 (locking side)
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _resolve_secret_hash(preimage, secret_hash, who: str) -> bytes:
+        """Exactly one of preimage / secret_hash -> the 32-byte SHA256 commitment."""
+        if preimage is None and secret_hash is None:
+            raise TransactionBuilderError(
+                f"{who}() requires either preimage or secret_hash — neither was supplied."
+            )
+        if preimage is not None and secret_hash is not None:
+            raise TransactionBuilderError(
+                f"{who}() accepts preimage OR secret_hash, not both."
+            )
+        if preimage is not None:
+            if not isinstance(preimage, (bytes, bytearray)):
+                raise TransactionBuilderError(
+                    f"preimage must be bytes, got {type(preimage).__name__} "
+                    "(encode text as UTF-8 before passing it in)"
+                )
+            if len(preimage) < HASHLOCK_MIN_PREIMAGE:
+                raise TransactionBuilderError(
+                    f"preimage too short: {len(preimage)} byte(s), "
+                    f"minimum is {HASHLOCK_MIN_PREIMAGE}"
+                )
+            if len(preimage) > HASHLOCK_MAX_PREIMAGE:
+                raise TransactionBuilderError(
+                    f"preimage too long: {len(preimage)} bytes, "
+                    f"maximum is {HASHLOCK_MAX_PREIMAGE}"
+                )
+            import hashlib
+            return hashlib.sha256(bytes(preimage)).digest()
+        if not isinstance(secret_hash, (bytes, bytearray)) or len(secret_hash) != HASHLOCK_HASH_SIZE:
+            raise TransactionBuilderError(
+                f"secret_hash must be exactly {HASHLOCK_HASH_SIZE} bytes, "
+                f"got {len(secret_hash) if isinstance(secret_hash, (bytes, bytearray)) else type(secret_hash).__name__}"
+            )
+        return bytes(secret_hash)
+
+    @staticmethod
+    def _resolve_time(height, timestamp, h_name: str, t_name: str, who: str):
+        """Exactly one of a height / timestamp -> (time_mode, value). Unit plausibility checked."""
+        if height is None and timestamp is None:
+            raise TransactionBuilderError(
+                f"{who}() requires either {h_name} or {t_name} — neither was supplied."
+            )
+        if height is not None and timestamp is not None:
+            raise TransactionBuilderError(
+                f"{who}() accepts {h_name} OR {t_name}, not both."
+            )
+        if height is not None:
+            mode, value, name = TIMELOCK_MODE_HEIGHT, height, h_name
+        else:
+            mode, value, name = TIMELOCK_MODE_TIMESTAMP, timestamp, t_name
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise TransactionBuilderError(f"{name} must be an integer, got {type(value).__name__}")
+        if value <= 0:
+            raise TransactionBuilderError(f"{name} must be a positive integer, got {value}")
+        if value > MAX_LOCK_TIME:
+            raise TransactionBuilderError(
+                f"{name} exceeds the node's consensus range (max {MAX_LOCK_TIME}): {value}"
+            )
+        if mode == TIMELOCK_MODE_HEIGHT and value >= LOCKTIME_THRESHOLD:
+            raise TransactionBuilderError(
+                f"{name}={value} looks like a Unix timestamp (>= {LOCKTIME_THRESHOLD}); "
+                f"use {t_name} for timestamps"
+            )
+        if mode == TIMELOCK_MODE_TIMESTAMP and value < LOCKTIME_THRESHOLD:
+            raise TransactionBuilderError(
+                f"{name}={value} looks like a block height (< {LOCKTIME_THRESHOLD}); "
+                f"use {h_name} for block heights"
+            )
+        return mode, value
+
+    @staticmethod
+    def _resolve_refund(refund_address, refund_script, who: str) -> bytes:
+        """Exactly one of refund_address / refund_script -> a spendable owner script."""
+        if refund_address is None and refund_script is None:
+            raise TransactionBuilderError(
+                f"{who}() requires refund_address (or refund_script) — "
+                "the refund owner is who gets the funds back after expiry."
+            )
+        if refund_address is not None and refund_script is not None:
+            raise TransactionBuilderError(
+                f"{who}() accepts refund_address OR refund_script, not both."
+            )
+        if refund_address is not None:
+            if not is_valid_address(refund_address):
+                raise TransactionBuilderError(f"Invalid refund address: {refund_address!r}")
+            return address_to_script(refund_address)
+        if not isinstance(refund_script, (bytes, bytearray)) or not refund_script:
+            raise TransactionBuilderError("refund_script must be non-empty bytes")
+        if owner_script_kind(bytes(refund_script)) is None:
+            raise TransactionBuilderError(
+                "refund_script must be P2PKH, P2PK (valid key), P2SH, P2WPKH or P2WSH"
+            )
+        return bytes(refund_script)
+
+    @staticmethod
+    def _check_amount_and_address(address: str, amount: int) -> bytes:
+        if isinstance(amount, bool) or not isinstance(amount, int):
+            raise TransactionBuilderError(f"Amount must be an integer (Tenos), got {amount!r}")
+        if amount < DUST_LIMIT:
+            raise TransactionBuilderError(
+                f"Amount {amount} is below dust limit {DUST_LIMIT}"
+            )
+        if not is_valid_address(address):
+            raise TransactionBuilderError(f"Invalid address: {address!r}")
+        return address_to_script(address)
+
+    # ------------------------------------------------------------------
+    # TIMELOCK + HASHLOCK output  (C3, flag 0xC3)
+    # ------------------------------------------------------------------
+
+    def add_timelock_hashlock_output(
+        self,
+        address: str,
+        amount: int,
+        preimage: Optional[bytes] = None,
+        secret_hash: Optional[bytes] = None,
+        lock_height: Optional[int] = None,
+        lock_timestamp: Optional[int] = None,
+    ) -> "TransactionBuilder":
+        """
+        Add a conditional TIMELOCK + HASHLOCK output (flag byte 0xC3, "C3").
+
+        The funds can be spent only when BOTH hold: the block that contains the spend
+        has height / timestamp >= the lock value (as C1) AND the spend reveals a
+        preimage whose SHA256 equals the committed hash (as C2). ``address`` is the
+        owner: its key must sign the spend.
+
+        On-chain layout (TimelockHashlockTxOut.serialize()):
+            [value 8 B][0xC3][time_mode 1 B][lock_time 8 B][secret_hash 32 B]
+            [varint script_len][script_pubkey]
+
+        Args:
+            address:        Owner address (P2PKH, P2SH, P2WPKH or P2WSH).
+            amount:         Amount in Tenos (>= DUST_LIMIT).
+            preimage:       Raw secret bytes (1..64) — hashed for you; OR
+            secret_hash:    the precomputed 32-byte SHA256(preimage).
+            lock_height:    Spendable from this block height (time_mode 0x01), OR
+            lock_timestamp: spendable from this Unix timestamp (time_mode 0x02).
+
+        Raises:
+            TransactionBuilderError: On validation failure (exactly one of
+                preimage/secret_hash and exactly one of lock_height/lock_timestamp
+                are required; a timestamp typed as a height, or vice versa, is refused).
+        """
+        who = "add_timelock_hashlock_output"
+        resolved_hash = self._resolve_secret_hash(preimage, secret_hash, who)
+        time_mode, lock_time = self._resolve_time(
+            lock_height, lock_timestamp, "lock_height", "lock_timestamp", who)
+        script_pubkey = self._check_amount_and_address(address, amount)
+
+        self.timelock_hashlock_outputs.append(
+            TimelockHashlockTxOut(
+                value=amount, script_pubkey=script_pubkey,
+                time_mode=time_mode, lock_time=lock_time, secret_hash=resolved_hash,
+            )
+        )
+        return self
+
+    # ------------------------------------------------------------------
+    # HASHLOCK + EXPIRY + REFUND output  (C4, flag 0xC4)
+    # ------------------------------------------------------------------
+
+    def add_hashlock_expiry_output(
+        self,
+        address: str,
+        amount: int,
+        refund_address: Optional[str] = None,
+        preimage: Optional[bytes] = None,
+        secret_hash: Optional[bytes] = None,
+        expiry_height: Optional[int] = None,
+        expiry_timestamp: Optional[int] = None,
+        refund_script: Optional[bytes] = None,
+    ) -> "TransactionBuilder":
+        """
+        Add a conditional HASHLOCK + EXPIRY + REFUND output (flag byte 0xC4, "C4").
+
+        Two owners, two mutually exclusive paths, split at the expiry:
+
+            REDEEM  current <= expiry   ``address`` signs AND reveals the preimage
+            REFUND  current >  expiry   ``refund_address`` signs, no preimage
+
+        ``expiry`` is the LAST block (or timestamp) at which REDEEM is valid; the first
+        refund block is expiry + 1. ``current`` is the block that contains the spend.
+
+        On-chain layout (HashlockExpiryTxOut.serialize()):
+            [value 8 B][0xC4][secret_hash 32 B][time_mode 1 B][expiry_time 8 B]
+            [varint refund_len][refund_script][varint script_len][script_pubkey]
+
+        Args:
+            address:          REDEEM owner (P2PKH, P2SH, P2WPKH or P2WSH).
+            amount:           Amount in Tenos (>= DUST_LIMIT).
+            refund_address:   REFUND owner address; OR
+            refund_script:    raw refund owner script (use this for a P2PK owner).
+            preimage / secret_hash: exactly one (see add_hashlock_output).
+            expiry_height / expiry_timestamp: exactly one.
+
+        Raises:
+            TransactionBuilderError: On validation failure.
+        """
+        who = "add_hashlock_expiry_output"
+        resolved_hash = self._resolve_secret_hash(preimage, secret_hash, who)
+        time_mode, expiry_time = self._resolve_time(
+            expiry_height, expiry_timestamp, "expiry_height", "expiry_timestamp", who)
+        refund = self._resolve_refund(refund_address, refund_script, who)
+        script_pubkey = self._check_amount_and_address(address, amount)
+
+        self.hashlock_expiry_outputs.append(
+            HashlockExpiryTxOut(
+                value=amount, script_pubkey=script_pubkey, secret_hash=resolved_hash,
+                time_mode=time_mode, expiry_time=expiry_time, refund_script=refund,
+            )
+        )
+        return self
+
+    # ------------------------------------------------------------------
+    # TIMELOCK + HASHLOCK + EXPIRY + REFUND output  (C5, flag 0xC5)
+    # ------------------------------------------------------------------
+
+    def add_timelock_hashlock_expiry_output(
+        self,
+        address: str,
+        amount: int,
+        refund_address: Optional[str] = None,
+        preimage: Optional[bytes] = None,
+        secret_hash: Optional[bytes] = None,
+        lock_height: Optional[int] = None,
+        expiry_height: Optional[int] = None,
+        lock_timestamp: Optional[int] = None,
+        expiry_timestamp: Optional[int] = None,
+        refund_script: Optional[bytes] = None,
+    ) -> "TransactionBuilder":
+        """
+        Add a conditional TIMELOCK + HASHLOCK + EXPIRY + REFUND output (flag byte 0xC5, "C5").
+
+        C4 plus a start lock. Three consecutive zones on ONE shared clock:
+
+            LOCKED  current <  lock      nothing is spendable
+            REDEEM  lock <= current <= expiry   ``address`` signs + reveals the preimage
+            REFUND  current >  expiry    ``refund_address`` signs, no preimage
+
+        ONE time mode governs both instants: pass (lock_height AND expiry_height) or
+        (lock_timestamp AND expiry_timestamp), never a mix. ``lock <= expiry`` is a
+        consensus rule.
+
+        On-chain layout (TimelockHashlockExpiryTxOut.serialize()):
+            [value 8 B][0xC5][time_mode 1 B][lock_time 8 B][secret_hash 32 B][expiry_time 8 B]
+            [varint refund_len][refund_script][varint script_len][script_pubkey]
+
+        Raises:
+            TransactionBuilderError: On validation failure.
+        """
+        who = "add_timelock_hashlock_expiry_output"
+        resolved_hash = self._resolve_secret_hash(preimage, secret_hash, who)
+
+        height_given = lock_height is not None or expiry_height is not None
+        stamp_given  = lock_timestamp is not None or expiry_timestamp is not None
+        if height_given and stamp_given:
+            raise TransactionBuilderError(
+                f"{who}() uses ONE time mode for lock and expiry: pass "
+                "(lock_height and expiry_height) or (lock_timestamp and expiry_timestamp), "
+                "not a mix (heights and timestamps cannot be compared)."
+            )
+        if height_given:
+            if lock_height is None or expiry_height is None:
+                raise TransactionBuilderError(
+                    f"{who}() needs both lock_height and expiry_height."
+                )
+            lock_mode, lock_time = self._resolve_time(
+                lock_height, None, "lock_height", "lock_timestamp", who)
+            exp_mode, expiry_time = self._resolve_time(
+                expiry_height, None, "expiry_height", "expiry_timestamp", who)
+        elif stamp_given:
+            if lock_timestamp is None or expiry_timestamp is None:
+                raise TransactionBuilderError(
+                    f"{who}() needs both lock_timestamp and expiry_timestamp."
+                )
+            lock_mode, lock_time = self._resolve_time(
+                None, lock_timestamp, "lock_height", "lock_timestamp", who)
+            exp_mode, expiry_time = self._resolve_time(
+                None, expiry_timestamp, "expiry_height", "expiry_timestamp", who)
+        else:
+            raise TransactionBuilderError(
+                f"{who}() requires (lock_height and expiry_height) or "
+                "(lock_timestamp and expiry_timestamp)."
+            )
+        assert lock_mode == exp_mode
+        if lock_time > expiry_time:
+            raise TransactionBuilderError(
+                f"lock must not be after expiry (got {lock_time} > {expiry_time}): "
+                "the redeem window would be empty"
+            )
+
+        refund = self._resolve_refund(refund_address, refund_script, who)
+        script_pubkey = self._check_amount_and_address(address, amount)
+
+        self.full_conditional_outputs.append(
+            TimelockHashlockExpiryTxOut(
+                value=amount, script_pubkey=script_pubkey, secret_hash=resolved_hash,
+                time_mode=lock_mode, lock_time=lock_time, expiry_time=expiry_time,
+                refund_script=refund,
+            )
+        )
+        return self
+
+    # ------------------------------------------------------------------
     # OP_RETURN output
     # ------------------------------------------------------------------
 
@@ -449,7 +789,7 @@ class TransactionBuilder:
             payload: Complete TMSG payload (starts with ``b"TMSG"``), e.g. ``tmsg.encrypt(...)``.
             amount:  Tenos paid to the recipient (default 1, may be increased).
         """
-        if self.outputs or self.timelock_outputs or self.hashlock_outputs or self.op_return_outputs:
+        if self.outputs or self._has_conditional_outputs() or self.op_return_outputs:
             raise TransactionBuilderError(
                 "add_tmsg_output() must be called on a builder without outputs "
                 "(the recipient must be output 0 and the OP_RETURN output 1)"
@@ -552,19 +892,36 @@ class TransactionBuilder:
     # Calculation helpers
     # ------------------------------------------------------------------
 
+    def _extra_conditional_outputs(self) -> List[TxOut]:
+        """The pre-built C3, C4 and C5 outputs, in that order."""
+        return (
+            list(self.timelock_hashlock_outputs)
+            + list(self.hashlock_expiry_outputs)
+            + list(self.full_conditional_outputs)
+        )
+
+    def _has_conditional_outputs(self) -> bool:
+        """True if any conditional output (C1..C5) was added."""
+        return bool(
+            self.timelock_outputs or self.hashlock_outputs
+            or self.timelock_hashlock_outputs or self.hashlock_expiry_outputs
+            or self.full_conditional_outputs
+        )
+
     def calculate_total_input(self) -> int:
         """Total value of all inputs in Tenos."""
         return sum(inp["value"] for inp in self.inputs)
 
     def calculate_total_output(self) -> int:
         """
-        Total value of all non-change outputs (standard + timelock + hashlock).
+        Total value of all non-change outputs (standard + every conditional type).
         OP_RETURN outputs carry zero value and are not included.
         """
         standard  = sum(amount for _, amount in self.outputs)
         timelocks = sum(txout.value for txout in self.timelock_outputs)
         hashlocks = sum(txout.value for txout in self.hashlock_outputs)
-        return standard + timelocks + hashlocks
+        extra     = sum(txout.value for txout in self._extra_conditional_outputs())
+        return standard + timelocks + hashlocks + extra
 
     def calculate_fee(self, include_change: bool = True) -> int:
         """Estimated fee based on current fee_rate."""
@@ -573,6 +930,7 @@ class TransactionBuilder:
             len(self.outputs)
             + len(self.timelock_outputs)
             + len(self.hashlock_outputs)
+            + len(self._extra_conditional_outputs())
             + len(self.op_return_outputs)
         )
         if include_change and self.change_address:
@@ -633,8 +991,8 @@ class TransactionBuilder:
         # --- validation ---
         if not self.inputs:
             raise TransactionBuilderError("No inputs added")
-        if (not self.outputs and not self.timelock_outputs
-                and not self.hashlock_outputs and not self.op_return_outputs):
+        if (not self.outputs and not self._has_conditional_outputs()
+                and not self.op_return_outputs):
             raise TransactionBuilderError("No outputs added")
 
         total_input  = self.calculate_total_input()
@@ -662,6 +1020,9 @@ class TransactionBuilder:
 
         # --- append pre-built HashlockTxOut objects ---
         tx_outputs.extend(self.hashlock_outputs)
+
+        # --- append pre-built C3 / C4 / C5 objects ---
+        tx_outputs.extend(self._extra_conditional_outputs())
 
         # --- append OP_RETURN outputs ---
         for payload in self.op_return_outputs:
@@ -806,18 +1167,61 @@ class TransactionBuilder:
             for txout in self.hashlock_outputs
         ]
 
+        timelock_hashlock_summary = [
+            {
+                "value":           txout.value,
+                "time_mode":       txout.lock_mode_name(),
+                "lock_time":       txout.lock_time,
+                "lock_time_human": txout.lock_time_human,
+                "secret_hash":     txout.secret_hash.hex(),
+            }
+            for txout in self.timelock_hashlock_outputs
+        ]
+
+        hashlock_expiry_summary = [
+            {
+                "value":              txout.value,
+                "time_mode":          txout.expiry_mode_name(),
+                "expiry_time":        txout.expiry_time,
+                "expiry_time_human":  txout.expiry_time_human,
+                "secret_hash":        txout.secret_hash.hex(),
+                "redeem_script":      txout.script_pubkey.hex(),
+                "refund_script":      txout.refund_script.hex(),
+            }
+            for txout in self.hashlock_expiry_outputs
+        ]
+
+        full_conditional_summary = [
+            {
+                "value":              txout.value,
+                "time_mode":          txout.lock_mode_name(),
+                "lock_time":          txout.lock_time,
+                "lock_time_human":    txout.lock_time_human,
+                "expiry_time":        txout.expiry_time,
+                "expiry_time_human":  txout.expiry_time_human,
+                "secret_hash":        txout.secret_hash.hex(),
+                "redeem_script":      txout.script_pubkey.hex(),
+                "refund_script":      txout.refund_script.hex(),
+            }
+            for txout in self.full_conditional_outputs
+        ]
+
         return {
             "inputs_count":          len(self.inputs),
             "outputs_count":         (
                 len(self.outputs)
                 + len(self.timelock_outputs)
                 + len(self.hashlock_outputs)
+                + len(self._extra_conditional_outputs())
                 + len(self.op_return_outputs)
                 + (1 if has_change else 0)
             ),
             "standard_outputs_count":  len(self.outputs),
             "timelock_outputs_count":  len(self.timelock_outputs),
             "hashlock_outputs_count":  len(self.hashlock_outputs),
+            "timelock_hashlock_outputs_count":  len(self.timelock_hashlock_outputs),
+            "hashlock_expiry_outputs_count":    len(self.hashlock_expiry_outputs),
+            "full_conditional_outputs_count":   len(self.full_conditional_outputs),
             "op_return_count":         len(self.op_return_outputs),
             "total_input":             total_input,
             "total_output":            total_output,
@@ -832,6 +1236,9 @@ class TransactionBuilder:
             "change_address":          self.change_address if has_change else None,
             "timelock_outputs":        timelock_summary,
             "hashlock_outputs":        hashlock_summary,
+            "timelock_hashlock_outputs": timelock_hashlock_summary,
+            "hashlock_expiry_outputs":   hashlock_expiry_summary,
+            "full_conditional_outputs":  full_conditional_summary,
         }
 
     # ------------------------------------------------------------------
@@ -844,6 +1251,9 @@ class TransactionBuilder:
         self.outputs.clear()
         self.timelock_outputs.clear()
         self.hashlock_outputs.clear()
+        self.timelock_hashlock_outputs.clear()
+        self.hashlock_expiry_outputs.clear()
+        self.full_conditional_outputs.clear()
         self.op_return_outputs.clear()
         self.change_address = None
         self.fee_rate       = FeeCalculator.DEFAULT_FEE_RATE
@@ -861,6 +1271,9 @@ class TransactionBuilder:
         nb.outputs           = self.outputs.copy()
         nb.timelock_outputs  = self.timelock_outputs.copy()   # TimelockTxOut is immutable after construction
         nb.hashlock_outputs  = self.hashlock_outputs.copy()    # HashlockTxOut is immutable after construction
+        nb.timelock_hashlock_outputs = self.timelock_hashlock_outputs.copy()
+        nb.hashlock_expiry_outputs   = self.hashlock_expiry_outputs.copy()
+        nb.full_conditional_outputs  = self.full_conditional_outputs.copy()
         nb.op_return_outputs = self.op_return_outputs.copy()
         nb.change_address    = self.change_address
         nb.fee_rate          = self.fee_rate
@@ -878,5 +1291,8 @@ class TransactionBuilder:
             f"outputs={s['outputs_count']}, "
             f"timelock={s['timelock_outputs_count']}, "
             f"hashlock={s['hashlock_outputs_count']}, "
+            f"c3={s['timelock_hashlock_outputs_count']}, "
+            f"c4={s['hashlock_expiry_outputs_count']}, "
+            f"c5={s['full_conditional_outputs_count']}, "
             f"total={s['total_input']} Tenos)"
         )

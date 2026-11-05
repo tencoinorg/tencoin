@@ -1333,6 +1333,84 @@ class Wallet:
         )
 
     # ------------------------------------------------------------------
+    # Conditional outputs C1..C5: spending
+    # ------------------------------------------------------------------
+
+    def sign_conditional_spend(
+        self,
+        tx,
+        input_index: int,
+        utxo: dict,
+        secret: Union[str, bytes, None] = None,
+        *,
+        path: Optional[str] = None,
+        current_height: Optional[int] = None,
+        current_time: Optional[int] = None,
+        account: int = 0,
+        change: int = 0,
+        index: int = 0,
+    ):
+        """
+        Sign input ``input_index`` of ``tx`` as a spend of a C1..C5 UTXO (UNLOCKED required).
+
+        The wallet offers its candidate keys (canonical key, plus for seed wallets the
+        BIP-84 and BIP-44 keys at ``account`` / ``change`` / ``index``); the ones that own
+        the chosen path (the redeem owner, or the refund owner for ``path="refund"``) are
+        picked automatically. ``tx`` is modified in place and also returned.
+        See transaction.conditional.sign_conditional_input.
+        """
+        from .transaction.conditional import sign_conditional_input
+
+        self._require_unlocked("sign_conditional_spend")
+        if self.is_watch_only:
+            raise WalletError("Cannot sign with a watch-only wallet")
+        return sign_conditional_input(
+            tx, input_index, utxo, self._candidate_keys(account, change, index), secret,
+            path=path, current_height=current_height, current_time=current_time,
+        )
+
+    def spend_conditional(
+        self,
+        utxo: dict,
+        destination: str,
+        amount: Optional[int] = None,
+        fee: Optional[int] = None,
+        secret: Union[str, bytes, None] = None,
+        *,
+        path: Optional[str] = None,
+        fee_rate: Optional[int] = None,
+        change_address: Optional[str] = None,
+        current_height: Optional[int] = None,
+        current_time: Optional[int] = None,
+        account: int = 0,
+        change: int = 0,
+        index: int = 0,
+    ):
+        """
+        Spend a C1..C5 UTXO end to end (UNLOCKED required):
+        resolve path -> build -> sign -> finalize. Returns a ConditionalSpendResult.
+
+            with wallet.unlocked(password):
+                # C4/C5 REDEEM (needs the secret)
+                r = wallet.spend_conditional(utxo, "tc1q...", secret=tcs_secret,
+                                             current_height=tip + 1, current_time=tip_time)
+                # C4/C5 REFUND (after expiry, no secret)
+                r = wallet.spend_conditional(utxo, "tc1q...", path="refund",
+                                             current_height=tip + 1, current_time=tip_time)
+        """
+        from .transaction.conditional import spend_conditional
+
+        self._require_unlocked("spend_conditional")
+        if self.is_watch_only:
+            raise WalletError("Cannot sign with a watch-only wallet")
+        return spend_conditional(
+            utxo, self._candidate_keys(account, change, index), destination,
+            amount=amount, fee=fee, secret=secret, path=path, fee_rate=fee_rate,
+            change_address=change_address,
+            current_height=current_height, current_time=current_time,
+        )
+
+    # ------------------------------------------------------------------
     # TMSG (Tencoin Message): encrypted messages
     # ------------------------------------------------------------------
 

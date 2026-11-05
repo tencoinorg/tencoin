@@ -12,18 +12,24 @@ Complete and comprehensive documentation for the Tencoinlib Python library.
 6. [Transactions](#transactions)
 7. [RPC Client](#rpc-client)
 8. [Address Utilities](#address-utilities)
-9. [Fee Management](#fee-management) — includes `set_fee()` and Timelock Outputs
+9. [Fee Management](#fee-management) — includes `set_fee()` and Timelock Outputs (full reference: [TIMELOCK (C1)](#timelock-c1-outputs))
 10. [Key Management](#key-management)
 11. [Transaction Signing](#transaction-signing)
 12. [Multisig Transactions](#multisig-transactions)
 13. [Message Signing](#message-signing)
 14. [HASHLOCK (C2) Outputs](#hashlock-c2-outputs) — TCS secrets, creating and spending
-15. [TMSG (Tencoin Message)](#tmsg-tencoin-message) — encrypted messages, files and folders, off-chain and on-chain
-16. [Complete Examples](#complete-examples)
-17. [API Reference](#api-reference)
-18. [Error Handling](#error-handling)
-19. [Constants and Configuration](#constants-and-configuration)
-20. [Best Practices](#best-practices)
+15. [Conditional Outputs (C1–C5)](#conditional-outputs-c1c5) — types, time modes, spend zones, owners, spending any type with `spend_conditional()`
+    - [TIMELOCK (C1) Outputs](#timelock-c1-outputs)
+    - [TIMELOCK + HASHLOCK (C3) Outputs](#timelock--hashlock-c3-outputs)
+    - [HASHLOCK + EXPIRY + REFUND (C4) Outputs](#hashlock--expiry--refund-c4-outputs)
+    - [FULL CONDITIONAL (C5) Outputs](#full-conditional-c5-outputs)
+    - [Conditional Outputs over RPC](#conditional-outputs-over-rpc) — formatted answers for `listunspent`, `gettransaction`, `testmempoolaccept` and more
+16. [TMSG (Tencoin Message)](#tmsg-tencoin-message) — encrypted messages, files and folders, off-chain and on-chain
+17. [Complete Examples](#complete-examples)
+18. [API Reference](#api-reference)
+19. [Error Handling](#error-handling)
+20. [Constants and Configuration](#constants-and-configuration)
+21. [Best Practices](#best-practices)
 
 ---
 
@@ -47,6 +53,8 @@ Complete and comprehensive documentation for the Tencoinlib Python library.
 - ✅ **Transaction Signing**: Automatic detection and signing for SegWit (BIP-143), Legacy (P2PKH/P2SH), and Multisig (P2SH/P2WSH, any m-of-n up to 15-of-15) inputs
 - ✅ **Message Signing**: Bitcoin Core–compatible message signing and verification with public key recovery
 - ✅ **HASHLOCK (C2) Outputs**: Create hash-locked outputs and spend them (owner signature + secret preimage) — in one call with `wallet.spend_hashlock()` or step by step
+- ✅ **Conditional Outputs C1–C5**: Create and spend TIMELOCK (C1), HASHLOCK (C2), TIMELOCK + HASHLOCK (C3), HASHLOCK + EXPIRY + REFUND (C4) and TIMELOCK + HASHLOCK + EXPIRY + REFUND (C5) outputs — `spend_conditional()` picks the path (open / redeem / refund), checks the time window and signs for P2WPKH, P2PKH, P2PK, P2SH and P2WSH owners
+- ✅ **Complete RPC Client**: every command of the node (JSON-RPC 2.0, token or user / password authentication, typed errors, amounts in Tenos, verbosity 0–3 for transactions and blocks) and typed objects for conditional outputs (`Condition`, `OutputState`, `ConditionalUnspent`, `MempoolAcceptResult`, …) with the node's own field names
 - ✅ **WIF Conversion**: `hex_to_wif()` / `wif_to_hex()` with compressed and uncompressed keys, public-key compression, decompression and address derivation for both forms — and every signing / decryption function accepts bytes, hex or WIF, with the key form detected automatically
 - ✅ **TMSG (Tencoin Message)**: Encrypt messages, files and folders to one public key (v1) or many (v2, any one private key decrypts) — off-chain, or on-chain in an `OP_RETURN` output (up to 958 bytes of message)
 - ✅ **getpublickey**: Find the public key of an address on-chain (`rpc.get_public_key()`), verified locally against the address
@@ -1769,7 +1777,7 @@ except ScriptError as e:
 
 ## RPC Client
 
-The `RPCClient` class provides methods to interact with Tencoin nodes via JSON-RPC.
+The `RPCClient` class talks to a Tencoin node over JSON-RPC. Every method in this section returns what the node answers, with two conveniences: **amounts are converted to Tenos** and conditional-output answers can be returned as typed objects (see [Conditional Outputs over RPC](#conditional-outputs-over-rpc)). Any command, including ones without a wrapper, can be called with `rpc.call("name", **params)`.
 
 ### Connection Setup
 
@@ -1779,7 +1787,7 @@ from tencoinlib.rpc import RPCClient
 # Simple connection (default settings)
 rpc = RPCClient()
 
-# Full configuration
+# Token authentication (the node's default, rpc_auth_type = "token")
 rpc = RPCClient(
     host="127.0.0.1",        # Node hostname or IP
     port=10111,              # RPC port (default: 10111)
@@ -1787,33 +1795,122 @@ rpc = RPCClient(
     timeout=30,              # Request timeout in seconds
     use_ssl=False            # Use HTTPS instead of HTTP
 )
+
+# Username / password authentication (rpc_auth_type = "userpass")
+rpc = RPCClient(port=10111, user="rpcuser", password="secret")
+
+# Do not check the connection when the client is created
+rpc = RPCClient(port=10111, token="your-token", connect=False)
 ```
+
+> A node whose port is taken moves to the next free one; check the node's log for the port it really listens on.
+
+### Protocol
+
+- The client sends `POST /` with `{"jsonrpc": "2.0", "id": 1, "method": "getblockcount", "params": {}, "token": "..."}`. (`command` is sent as an alias of `method`; the token travels in the body, user and password as an HTTP Basic header.)
+- The node answers with a JSON-RPC 2.0 envelope `{"jsonrpc": "2.0", "result": ..., "id": 1}` or `{"jsonrpc": "2.0", "error": {"code": -32602, "message": "..."}, "id": 1}`. The client returns the `result` and raises on `error`. Answers without an envelope (older nodes) are still understood.
+- Parameters are always sent by **name**; parameters you leave at `None` are not sent, so the node's defaults apply.
+- Access control is on the node: a client IP allow-list (`rpc_allow_ip`; loopback is always allowed) and an optional per-IP request limit (`rpc_rate_limit`).
+
+### Errors
+
+| Node answer | Exception | Typical reason |
+|---|---|---|
+| HTTP 403, code `-18` | `AuthenticationError` | wrong token, user or password |
+| … message "Rate limit exceeded" | `RateLimitError` (an `AuthenticationError`) | too many requests from this IP |
+| … message "IP … not allowed" | `IPNotAllowedError` (an `AuthenticationError`) | the node's `rpc_allow_ip` excludes you |
+| code `-32601` / HTTP 404 | `InvalidMethodError` | the node does not know the command |
+| code `-32602` | `InvalidParamsError` | a bad parameter or a refused request: `Transaction not found`, `Block not found`, a rejected transaction, a failed `create*output` … |
+| code `-32603` | `InternalNodeError` | the node failed while handling the request |
+| code `-32700` / invalid JSON | `ResponseError` | the request or the answer could not be parsed |
+| no connection | `ConnectionError` | node down, wrong host or port |
+| no answer in time | `TimeoutError` | `timeout` seconds passed |
+
+`ResponseError` (and its subclasses) carry `.code` and `.message`. All of them derive from `RPCError`.
+
+```python
+from tencoinlib.rpc import RPCClient, InvalidParamsError, AuthenticationError, ConnectionError
+
+try:
+    tx = rpc.get_transaction(txid)
+except InvalidParamsError as e:
+    print(e.code, e.message)          # -32602 Transaction not found
+except AuthenticationError:
+    print("check the token")
+except ConnectionError:
+    print("node unreachable")
+```
+
+### Units
+
+The node is not consistent about amounts, so the client converts and the library always speaks **Tenos** (1 TEC = 100,000,000 Tenos):
+
+| Node answer | Node unit | Client returns |
+|---|---|---|
+| `getbalance`, `getreceivedbyaddress` | TEC (float) | Tenos (`int`) |
+| `listunspent` → `amount` | TEC (float) | Tenos (`int`, plus a `value` key with the same number) |
+| `testmempoolaccept` → `fees.base` | TEC (float) | Tenos (`int`) in `MempoolAcceptResult.fee` |
+| `createrawtransaction` outputs | TEC (float) | you pass Tenos |
+| `gettransaction`, `decoderawtransaction`, `getblock` → `value` | Tenos | unchanged |
+| `create*output` → `amount` | Tenos | you pass Tenos |
+
+`rpc.call()`, `list_unspent_raw()` and `test_mempool_accept()` give the node's numbers untouched. The converters are `tec_to_tenos()` and `tenos_to_tec_float()` in `tencoinlib.rpc`. `tenos_to_tec_float()` picks the float whose value survives the node's own truncating conversion (`int(amount * 100_000_000)`), so `create_raw_transaction()` never loses a Teno to float rounding (`0.29` alone would become 28,999,999).
+
+### Verbosity of the transaction commands
+
+`gettransaction`, `getrawtransaction`, `decoderawtransaction` and `getblock` take a `verbosity`:
+
+| Level | `gettransaction` / `getrawtransaction` / `decoderawtransaction` | `getblock` |
+|---|---|---|
+| 0 | the raw transaction as hex (a string) | the raw block as hex |
+| 1 | decoded; each conditional output has its `condition` | the block with its txids |
+| 2 | + decoded scripts (`asm`, `type`, `address`) and the full rules of every conditional output | decoded transactions |
+| 3 | + for every input `prevout` and `spend` (path, preimage), for every output the live `state` | decoded transactions at level 3 |
+
+`getblock` answers also carry `conditional_outputs` (`{"c1": n, …, "c5": n}`).
 
 ### Wallet Methods
 
 #### Get Balance
 
 ```python
-# Get balance for an address
-address = "tc1q..."
-balance = rpc.get_balance(address)
-print(f"Balance: {balance} Tenos")
-print(f"Balance: {balance / 100000000} TEC")
+balance = rpc.get_balance("tc1q...")                 # Tenos (the node answers TEC)
+print(f"Balance: {balance} Tenos = {balance / 100_000_000} TEC")
+
+received = rpc.get_received_by_address("tc1q...")    # Tenos
 ```
 
 #### List Unspent Outputs (UTXOs)
 
 ```python
-# Get unspent outputs for an address
-utxos = rpc.list_unspent(address, minconf=1)
+utxos = rpc.list_unspent("tc1q...", minconf=1)       # one address, or a list of addresses
 
 for utxo in utxos:
-    print(f"TXID: {utxo['txid']}")
-    print(f"Vout: {utxo['vout']}")
-    print(f"Amount: {utxo['amount']} Tenos")
-    print(f"Confirmations: {utxo.get('confirmations', 0)}")
-    print(f"ScriptPubKey: {utxo.get('scriptPubKey', '')}")
-    print("---")
+    print(utxo["txid"], utxo["vout"])
+    print(utxo["amount"])                            # Tenos (also in utxo["value"])
+    print(utxo["address"], utxo["scriptPubKey"])
+    print(utxo["confirmations"], utxo["spendable"])
+```
+
+An entry is the node's dictionary (`txid`, `vout`, `address`, `scriptPubKey`, `amount`, `confirmations`, `spendable`, `solvable`, `safe`) with `amount` in Tenos. C4 and C5 outputs also carry their condition (`lock_type`, `secret_hash`, `expiry_*`, `redeem_address`, `refund_address`, `active_path`, `requires_preimage`, `owner_role`). `list_unspent_raw()` keeps the node's TEC floats. For conditional outputs of every type see `list_unspent_conditional()` in [Conditional Outputs over RPC](#conditional-outputs-over-rpc).
+
+#### Scan a Watch-Only Account
+
+```python
+scan = rpc.scan_hd_account(xpub, type="p2wpkh", account=0, gap_limit=20)   # HDAccountScan
+print(scan.receive.next_unused_index, scan.change.next_unused_index)
+for a in scan.receive.addresses:
+    print(a["index"], a["address"], a["active"], a["balance"])              # balance in Tenos
+```
+
+The node derives the addresses from the extended public key and applies the gap limit; it never sees a private key.
+
+#### Addresses
+
+```python
+rpc.validate_address("tc1q...")        # {"isvalid": true, ...}
+rpc.get_address_info("tc1q...")        # + balance, received, tx_count
+rpc.get_descriptor_info("wpkh(02...)") # canonical descriptor with checksum
 ```
 
 ### Transaction Methods
@@ -1821,189 +1918,141 @@ for utxo in utxos:
 #### Send Raw Transaction
 
 ```python
-# Broadcast a raw transaction
-tx_hex = "0100000001..."
-txid = rpc.send_raw_transaction(tx_hex)
-print(f"Transaction ID: {txid}")
+txid = rpc.send_raw_transaction(signed_tx_hex)                 # returns the txid
+txid = rpc.send_raw_transaction(signed_tx_hex, maxfeerate=0.1) # the node's safety limit against absurd fees
 ```
+
+A transaction the node refuses raises `InvalidParamsError`; its message says why (for a conditional spend: which zone is closed, which preimage is missing, …).
 
 #### Test Mempool Acceptance
 
 ```python
-# Test if transaction would be accepted to mempool
-result = rpc.test_mempool_accept(tx_hex)
-print(f"Acceptable: {result}")
+res = rpc.test_mempool_accept_info(signed_tx_hex)    # MempoolAcceptResult
+if res:
+    print("accepted, fee", res.fee, "Tenos")
+else:
+    print(res.reject_reason)
+
+results = rpc.test_mempool_accept_many([hex1, hex2]) # one result each, in order
+raw = rpc.test_mempool_accept(signed_tx_hex)         # the node's dict: {"txid", "allowed", "reject-reason", "fees": {"base": TEC}}
 ```
+
+The node judges with exactly the rules `sendrawtransaction` applies; nothing is stored or relayed.
 
 #### Get Transaction Information
 
 ```python
-# Get transaction details
-txid = "abc123..."
-tx_info = rpc.get_transaction(txid)
-print(tx_info)
+tx = rpc.get_transaction(txid)                  # decoded dict (verbosity 1)
+tx = rpc.get_transaction(txid, verbosity=3)     # + prevout / spend / state
+hex_tx = rpc.get_transaction(txid, verbosity=0) # raw hex
+
+info = rpc.get_transaction_info(txid)           # DecodedTransaction (verbosity 3)
+print(info.confirmations, info.blockheight, info.revealed_secrets)
 ```
 
 #### Get Raw Transaction
 
 ```python
-# Get raw transaction hex
-raw_tx = rpc.get_raw_transaction(txid)
-print(f"Raw Transaction: {raw_tx}")
+raw_hex = rpc.get_raw_transaction(txid)                    # hex (verbosity 0)
+decoded = rpc.get_raw_transaction(txid, verbosity=2)       # decoded
 ```
 
 #### Decode Raw Transaction
 
 ```python
-# Decode raw transaction
-decoded = rpc.decode_raw_transaction(tx_hex)
-print(decoded)
-# {
-#     "txid": "...",
-#     "version": 1,
-#     "vin": [...],
-#     "vout": [...],
-#     ...
-# }
+decoded = rpc.decode_raw_transaction(tx_hex)               # dict (verbosity 1)
+info = rpc.decode_raw_transaction_info(tx_hex, verbosity=2)  # DecodedTransaction
 ```
+
+#### Create Raw Transaction
+
+```python
+raw = rpc.create_raw_transaction(
+    inputs=[{"txid": txid, "vout": 0}],
+    outputs={"tc1q...": 29_000_000, "T...": 1_000_001},    # Tenos
+)
+```
+
+The result is **unsigned**. Conditional outputs are created with the `create_*_output()` commands (below) or locally with `TransactionBuilder`.
+
+#### Sign With the Node (`signrawtransaction`)
+
+```python
+result = rpc.sign_raw_transaction(tx_hex, [wif_key])       # SignRawTransactionResult
+print(result.hex, result.complete)
+```
+
+> **The private keys are sent to the node.** The client refuses the call over plain HTTP to a remote host (pass `use_ssl=True`, or `allow_insecure=True` if you know what you are doing). Signing locally (`TransactionSigner`, `wallet`, `sign_conditional_input`) never exposes a key.
 
 ### Blockchain Methods
 
-#### Get Block Count
-
 ```python
-# Get current block height
-height = rpc.get_block_count()
-print(f"Current Block Height: {height}")
+rpc.get_block_count()                      # tip height (int)
+rpc.get_best_block_hash()                  # tip hash
+rpc.get_block_hash(1000)                   # hash of the block at a height
+rpc.get_block(height=1000)                 # dict (verbosity 1: txids)
+rpc.get_block(block_hash=h, verbosity=2)   # decoded transactions
+rpc.get_block_info(height=1000, verbosity=3)   # BlockInfo (tx: List[DecodedTransaction])
+rpc.get_block_header(h)                    # decoded header; verbose=False for hex
+rpc.get_blockchain_info()                  # chain, blocks, headers, bestblockhash, difficulty, time, mediantime, ...
+rpc.get_difficulty()                       # float
+rpc.get_block_stats(height=1000)
+rpc.get_chain_tips()
+rpc.get_chain_tx_stats(nblocks=100)
+rpc.get_txout_set_info()
+rpc.verify_chain(checklevel=3, nblocks=6)  # True, or a dict that says where it is not fine
+rpc.get_chain_position()                   # ChainPosition: where the next block is
 ```
 
-#### Get Best Block Hash
+`get_chain_position()` is one `getblockchaininfo` call: `pos.height`, `pos.next_height` (tip + 1), `pos.block_time` (tip block timestamp), `pos.median_time`. It is the context every conditional output is evaluated against.
+
+### Mempool Methods
 
 ```python
-# Get hash of best block
-best_hash = rpc.get_best_block_hash()
-print(f"Best Block Hash: {best_hash}")
-```
-
-#### Get Block Information
-
-```python
-# Get block by height
-block_info = rpc.get_block(height=1000)
-
-# Get block by hash
-block_info = rpc.get_block(block_hash="abc123...")
-
-# Block information includes:
-# - hash
-# - height
-# - time
-# - transactions
-# - ...
-```
-
-#### Get Block Header
-
-```python
-# Get block header only
-block_hash = "abc123..."
-header = rpc.get_block_header(block_hash)
-```
-
-#### Get Blockchain Info
-
-```python
-# Get blockchain information
-info = rpc.get_blockchain_info()
-print(f"Chain: {info.get('chain')}")
-print(f"Blocks: {info.get('blocks')}")
-print(f"Difficulty: {info.get('difficulty')}")
-```
-
-#### Get Mempool Info
-
-```python
-# Get mempool information
-mempool_info = rpc.get_mempool_info()
-print(f"Size: {mempool_info.get('size', 0)} transactions")
-print(f"Bytes: {mempool_info.get('bytes', 0)} bytes")
-```
-
-#### Get Raw Mempool
-
-```python
-# Get raw mempool transactions
-raw_mempool = rpc.get_raw_mempool()
-print(f"Transactions in mempool: {len(raw_mempool)}")
+rpc.get_mempool_info()                     # size, bytes, max_size_mb, ...
+rpc.get_raw_mempool()                      # txids
+rpc.get_raw_mempool(verbose=True)          # {txid: entry}
+rpc.get_mempool()                          # like getrawmempool, verbose by default
+rpc.get_raw_mempool_hex()                  # with the raw hex of every transaction
+rpc.estimate_fee(blocks=6)                 # fee-rate estimate (feerate, feerate_per_kb, levels)
 ```
 
 ### Network Methods
 
-#### Get Network Info
-
 ```python
-# Get network information
-network_info = rpc.get_network_info()
-print(f"Version: {network_info.get('version')}")
-print(f"Subversion: {network_info.get('subversion')}")
-```
-
-#### Get Peer Info
-
-```python
-# Get peer information
-peers = rpc.get_peer_info()
-for peer in peers:
-    print(f"Address: {peer.get('addr')}")
-    print(f"Connected: {peer.get('connected')}")
-    print(f"Version: {peer.get('version')}")
+rpc.get_network_info()
+rpc.get_peer_info()                        # list of peers
+rpc.add_node("1.2.3.4:10110", "add")       # "add" | "remove" | "onetry"
+rpc.disconnect_node("1.2.3.4:10110")
+rpc.set_ban("1.2.3.4", "add", bantime=3600)  # "add" | "remove"; absolute=True: bantime is a Unix time
+rpc.list_banned()
+rpc.clear_banned()
+rpc.get_addrman_info()
+rpc.get_added_node_info()
 ```
 
 ### Mining Methods
 
-#### Get Work
-
 ```python
-# Get work for mining
 work = rpc.get_work()
-print(work)
-```
-
-#### Submit Block
-
-```python
-# Submit a mined block
-block_hex = "01000000..."
-result = rpc.submit_block(block_hex)
-print(result)
+template = rpc.get_block_template()
+reason = rpc.submit_block(block_hex)       # None on success, otherwise a reason string
 ```
 
 ### Utility Methods
 
-#### Validate Address
-
 ```python
-# Validate a Tencoin address
-result = rpc.validate_address("tc1q...")
-print(f"Valid: {result.get('isvalid', False)}")
-print(f"Address: {result.get('address')}")
+rpc.get_info()                             # version, blocks, connections, ...
+rpc.uptime()                               # seconds
+rpc.help()                                 # the node's help text
+rpc.help("getblock")                       # one command
+rpc.get_commands()                         # command names parsed from help()
+rpc.stop()                                 # shut the node down
+rpc.decode_script(script_hex)              # {asm, hex, type, address?}  (decoded locally)
+rpc.call("getblockstats", height=1000)     # any command, the node's answer untouched
 ```
 
-#### Estimate Fee
-
-```python
-# Estimate fee for target confirmation blocks
-fee_estimate = rpc.estimate_fee(blocks=6)
-print(f"Fee Estimate: {fee_estimate}")
-```
-
-#### Get Difficulty
-
-```python
-# Get current difficulty
-difficulty = rpc.get_difficulty()
-print(difficulty)
-```
+> **Conditional outputs (C1–C5):** `list_unspent_conditional()`, `get_transaction_info()`, `get_block_info()`, `test_mempool_accept_info()`, the five `create_*_output()` commands and friends return typed objects with the node's own field names — see [Conditional Outputs over RPC](#conditional-outputs-over-rpc).
 
 ### Get Public Key (`getpublickey`)
 
@@ -2029,7 +2078,7 @@ except PublicKeyNotFoundError:
     print("This address has never been used as a spending input.")
 ```
 
-**Node command.** The client sends `{"command": "getpublickey", "params": {"address": "tc1q..."}}`.
+**Node command.** The client sends `{"jsonrpc": "2.0", "method": "getpublickey", "params": {"address": "tc1q..."}}`.
 
 Found:
 
@@ -2278,6 +2327,8 @@ builder.add_timelock_output(
 ```
 
 > **Note**: Provide either `lock_height` or `lock_timestamp` — not both.
+
+Spending a timelock output, and the combined types (timelock + hashlock, hashlock + expiry + refund, and all four together), are covered in [Conditional Outputs (C1–C5)](#conditional-outputs-c1c5).
 
 ---
 
@@ -3008,9 +3059,987 @@ raw_tx = finalize_hashlock_spend(tx)
 
 #### Limitations
 
-- Only **C2** (HASHLOCK) outputs are supported. C3 (timelock + hashlock) and C4 (hashlock + expiry + refund) outputs are not.
-- The owner script must be **P2PKH or P2WPKH**. P2SH and P2WSH owners are refused with `InvalidHashlockUTXOError`.
+- `spend_hashlock()` and the other `*_hashlock_*` functions handle **C2** outputs only. For C1, C3, C4 and C5 (and for P2SH / P2WSH / P2PK owners) use `spend_conditional()` — see [Conditional Outputs (C1–C5)](#conditional-outputs-c1c5).
+- The owner script must be **P2PKH or P2WPKH**. P2SH and P2WSH owners are refused with `InvalidHashlockUTXOError` (they are supported by `spend_conditional()`).
 - The library cannot validate the transaction against the node's consensus rules. Before sending a real amount, check it with `rpc.test_mempool_accept(raw_tx)` or try a small amount first.
+
+---
+
+## Conditional Outputs (C1–C5)
+
+Besides ordinary outputs, Tencoin has five **native conditional output types**. They are recognised by a one-byte **flag** that follows the 8-byte value of an output. A conditional output is *consensus-enforced*: the node refuses to spend it unless its condition holds, with no scripting involved.
+
+| Flag | Name | Condition to spend | Section |
+|---|---|---|---|
+| `0xC1` | **C1** TIMELOCK | the block is at or after `lock_time` | [TIMELOCK (C1)](#timelock-c1-outputs) |
+| `0xC2` | **C2** HASHLOCK | the spend reveals the preimage of `secret_hash` | [HASHLOCK (C2)](#hashlock-c2-outputs) |
+| `0xC3` | **C3** TIMELOCK + HASHLOCK | both of the above | [TIMELOCK + HASHLOCK (C3)](#timelock--hashlock-c3-outputs) |
+| `0xC4` | **C4** HASHLOCK + EXPIRY + REFUND | before the expiry: preimage + redeem owner. After it: refund owner, no preimage | [HASHLOCK + EXPIRY + REFUND (C4)](#hashlock--expiry--refund-c4-outputs) |
+| `0xC5` | **C5** TIMELOCK + HASHLOCK + EXPIRY + REFUND | locked until `lock_time`, then C4's two paths | [FULL CONDITIONAL (C5)](#full-conditional-c5-outputs) |
+
+`0xC6`–`0xCF` are reserved: a transaction that uses them is rejected by the node (and by `parse_transaction()`).
+
+### Python Types
+
+Every conditional output is a `TxOut` subclass. All of them expose the same attributes, so you can read `out.time_mode`, `out.lock_time`, `out.expiry_time`, `out.secret_hash` and `out.refund_script` on any output (the ones a type does not have are `None`):
+
+| Class | Flag | Fields |
+|---|---|---|
+| `TimelockTxOut` | `0xC1` | `time_mode`, `lock_time` |
+| `HashlockTxOut` | `0xC2` | `secret_hash` |
+| `TimelockHashlockTxOut` | `0xC3` | `time_mode`, `lock_time`, `secret_hash` |
+| `HashlockExpiryTxOut` | `0xC4` | `secret_hash`, `time_mode`, `expiry_time`, `refund_script` |
+| `TimelockHashlockExpiryTxOut` | `0xC5` | `time_mode`, `lock_time`, `secret_hash`, `expiry_time`, `refund_script` |
+
+`out.condition_flag` is the flag byte (`0` for a standard output), `out.is_conditional()` is `True` for any of the five, and `is_timelock()`, `is_hashlock()`, `is_timelock_hashlock()`, `is_hashlock_expiry()` and `is_full_conditional()` test for one type. `script_pubkey` is always the **redeem owner** (the only owner of C1, C2 and C3).
+
+### Time Modes
+
+`time_mode` selects what the numbers mean:
+
+| `time_mode` | Constant | `lock_time` / `expiry_time` | Compared with |
+|---|---|---|---|
+| `0x01` | `TIMELOCK_MODE_HEIGHT` | a block height | the height of the block that **contains the spend** |
+| `0x02` | `TIMELOCK_MODE_TIMESTAMP` | a Unix timestamp (seconds) | the timestamp of that block |
+
+- `0x00` and any value above `0x02` are invalid.
+- Both numbers are stored as unsigned 64-bit integers but the node only accepts `0 … 2**63 − 1` (`MAX_LOCK_TIME`).
+- Values below `LOCKTIME_THRESHOLD` (500,000,000) look like heights, values at or above it look like timestamps. The builder refuses a timestamp typed into a height argument and vice versa; the node's mempool does the same for new C4/C5 outputs.
+- C5 uses **one** `time_mode` for both of its times, so the two are always comparable.
+
+### Spend Zones
+
+At any moment a conditional output is in exactly one **zone**. The library and the node use the same names (`PATH_LOCKED`, `PATH_OPEN`, `PATH_REDEEM`, `PATH_REFUND`):
+
+```
+C1, C3      LOCKED  ───────────────▶│  OPEN ─────────────────────────────▶
+                         lock_time ─┘
+
+C2          OPEN (always; the preimage is always needed)
+
+C4          REDEEM ───────────────────────────────────│  REFUND ─────────▶
+            (owner + preimage)             expiry_time ─┘ (refund owner)
+                                           last redeem block ▲ first refund = expiry_time + 1
+
+C5          LOCKED ──────────│  REDEEM ───────────────│  REFUND ─────────▶
+                    lock_time ─┘          expiry_time ─┘
+```
+
+- `expiry_time` is the **last** block (or timestamp) at which REDEEM is still valid. The first REFUND block is `expiry_time + 1`.
+- The zones are exact complements: there is never a moment where both paths, or neither, are valid.
+- In C5, `lock_time <= expiry_time` is a consensus rule. `lock_time == expiry_time` gives a one-block redeem window.
+
+```python
+from tencoinlib import spend_zone
+
+spend_zone(out, current_height=151)                                # "redeem" (height mode)
+spend_zone(out, current_height=151, current_time=1_850_000_000)    # pass both when the mode is not known
+```
+
+`spend_zone()` returns `None` when the number it needs is not given. `current_height` is the height of the block that will contain the spend (**tip + 1**), `current_time` is the tip block's timestamp.
+
+### Owners and Unlocking Data
+
+A conditional output has a **redeem owner** (`script_pubkey`) and, for C4/C5, a **refund owner** (`refund_script`). An owner is any of:
+
+| Owner script | Created from | Notes |
+|---|---|---|
+| P2WPKH | `tc1q…` (20-byte program) | |
+| P2PKH | `T…` | compressed **or** uncompressed key |
+| P2SH | `M…` | multisig, P2PKH or P2WPKH (nested) redeem script |
+| P2WSH | `tc1q…` (32-byte program) | multisig or P2PKH witness script |
+| P2PK | a raw script from `build_p2pk_script()` | has no address of its own; the node indexes it under the P2PKH-style address of the key |
+
+The preimage is always placed **right before the script**, so a hash-locked spend is the owner's normal unlocking data with the preimage inserted:
+
+| Owner | Without preimage (C1, refund) | With preimage (C2, C3, redeem) |
+|---|---|---|
+| P2WPKH | `witness = [sig, pubkey]` | `witness = [sig, pubkey, preimage]` |
+| P2PKH | `scriptSig = <sig> <pubkey>` | `scriptSig = <sig> <pubkey> <preimage>` |
+| P2PK | `scriptSig = <sig>` | `scriptSig = <sig> <preimage>` |
+| P2WSH | `witness = [ "", sig…, script ]` | `witness = [ "", sig…, preimage, script ]` |
+| P2SH | `scriptSig = OP_0 <sig>… <script>` | `scriptSig = OP_0 <sig>… <preimage> <script>` |
+| P2SH-P2WPKH | `scriptSig = <redeem>`, `witness = [sig, pubkey]` | `witness = [sig, pubkey, preimage]` |
+
+C4 and C5 have **no explicit path marker**. The node hashes the item at the preimage position and treats the spend as REDEEM if it equals `secret_hash`, otherwise as REFUND. A refund therefore simply leaves the preimage out, and the same key can never "accidentally" take the wrong path.
+
+### Spending Any Conditional Output
+
+One set of functions spends C1–C5. `spend_hashlock()` (C2 only) keeps working unchanged; the functions below are the general version.
+
+```python
+from tencoinlib import spend_conditional
+
+result = spend_conditional(
+    utxo,                      # dict, see below
+    private_key,               # bytes / hex / WIF, or a list of keys (multisig)
+    destination="tc1q...",
+    secret=tcs_secret,         # needed by C2, C3 and the REDEEM path; omit for REFUND / C1
+    current_height=tip + 1,    # optional but recommended: refuses a closed zone
+    current_time=tip_time,
+)
+
+rpc.send_raw_transaction(result.raw_transaction)
+```
+
+`spend_conditional()` returns a `ConditionalSpendResult`:
+
+| Field | Description |
+|---|---|
+| `tx` | The signed `Transaction` |
+| `raw_transaction` | Hex, ready for `send_raw_transaction` |
+| `txid` | Transaction ID |
+| `fee` | Fee in Tenos (includes any sub-dust remainder) |
+| `amount` | Tenos sent to `destination` |
+| `change` | Tenos returned to `change_address` (`0` if none) |
+| `flag` | `0xC1` … `0xC5` |
+| `path` | `"open"`, `"redeem"` or `"refund"` |
+| `secret_hash` | Hex of the committed hash (`None` for C1) |
+
+**The UTXO dictionary**
+
+| Key | Type | Description |
+|---|---|---|
+| `txid`, `vout`, `value` | `str`, `int`, `int` | Outpoint and value in Tenos. `amount` is accepted instead of `value` |
+| `condition_flag` | `int` | `0xC1` … `0xC5`. A `lock_type` name (as the node reports it) is accepted instead |
+| `script_pubkey` | `bytes` / hex | The redeem owner. `scriptPubKey`, or an `address` / `redeem_address`, also work |
+| `time_mode` | `int` | `1` or `2`. The node's `lock_mode` / `expiry_mode` names (`"block_height"`, `"timestamp"`) also work |
+| `lock_time` | `int` | C1, C3, C5 |
+| `expiry_time` | `int` | C4, C5 (for C4 the node's database keeps the expiry in `lock_time`; that is accepted too) |
+| `secret_hash` | `bytes` / hex | C2–C5. **Required**: the secret is verified before anything is signed |
+| `refund_script` | `bytes` / hex | C4, C5. A `refund_address` also works |
+| `redeem_script` / `witness_script` | `bytes` / hex | Only when the redeem owner is P2SH / P2WSH |
+| `refund_redeem_script` / `refund_witness_script` | `bytes` / hex | Only when the refund owner is P2SH / P2WSH |
+
+You do not have to write the dictionary by hand:
+
+```python
+from tencoinlib import parse_transaction, conditional_utxo_from_output
+
+funding = parse_transaction(rpc.get_raw_transaction(txid))
+utxo = conditional_utxo_from_output(funding.txid(), 0, funding.vout[0])
+
+# or straight from the node, see "Conditional Outputs over RPC":
+utxo = rpc.list_unspent_conditional(address)[0].to_utxo()
+```
+
+**Choosing the path.** `path=None` means: C1, C2, C3 → `"open"`; C4, C5 → `"redeem"` if a secret is given, otherwise `"refund"`. Pass `path="redeem"` or `path="refund"` explicitly to be sure. A path that does not exist for the type (e.g. `"refund"` on a C3) raises `ConditionalPathError`.
+
+**Chain position.** When `current_height` / `current_time` are given, a closed zone raises `ConditionalPathError` *before anything is signed*, with a clear message:
+
+| Situation | Message (abridged) |
+|---|---|
+| C1/C3/C5 before `lock_time` | `… output is still LOCKED (lock_time N): nothing can be spent yet` |
+| C4/C5 REDEEM after the expiry | `REDEEM is closed: the output expired after N; only REFUND is valid now` |
+| C4/C5 REFUND before the expiry | `REFUND is not open yet: it starts after expiry N; only REDEEM is valid now` |
+
+Without a chain position the library cannot know the zone and builds the transaction anyway; the node will refuse it if the zone is closed.
+
+**Amount, fee and change** work exactly like `spend_hashlock()`: `amount=None` sweeps the output, `fee` is exact or estimated from `fee_rate` (never below `MIN_RELAY_FEE`, and the estimate already includes the signature(s), public key(s) and preimage of the chosen owner type), and `change_address` is required when the remainder is at least `DUST_LIMIT`.
+
+**With a wallet.** `wallet.spend_conditional()` picks the key that owns the chosen path from its candidate keys (canonical key, BIP-84 and BIP-44 keys at `account` / `change` / `index`):
+
+```python
+with wallet.unlocked(password):
+    result = wallet.spend_conditional(
+        utxo, "tc1q...", secret=tcs_secret,
+        current_height=tip + 1, current_time=tip_time,
+        index=3,                      # if the owner address is not the first one
+    )
+```
+
+**Step by step.**
+
+```python
+from tencoinlib import (
+    resolve_spend_path, build_conditional_spend, sign_conditional_input,
+    finalize_conditional_spend,
+)
+
+path = resolve_spend_path(utxo, secret, None, current_height=tip + 1)    # "redeem"
+tx = build_conditional_spend(utxo, "tc1q...", secret=secret, path=path)
+sign_conditional_input(tx, 0, utxo, private_keys, secret, path=path)     # or wallet.sign_conditional_spend(...)
+raw_tx = finalize_conditional_spend(tx)
+```
+
+**Several inputs.** As for HASHLOCK: sign the ordinary inputs first (`TransactionSigner.sign_transaction()` returns a copy that drops witnesses already present), then each conditional input with `sign_conditional_input()`. Each conditional input can use a different type and path.
+
+```python
+SegWitSigner.sign_p2wpkh_input(tx, 0, {"value": plain_value}, plain_key)                 # ordinary
+sign_conditional_input(tx, 1, utxo_c4, keys, secret, path="redeem", current_height=h)    # C4 redeem
+sign_conditional_input(tx, 2, utxo_c5, other_keys, path="refund", current_height=h)      # C5 refund
+raw_tx = finalize_conditional_spend(tx)
+```
+
+### Checking an Output Before You Send It (mempool policy)
+
+Consensus validates a C4/C5 output only when it is **spent**. An output that can never be spent (an unsupported owner script, an expiry that is already in the past, a timestamp typed into a height field…) would be accepted into a block and the funds would be lost. The node's **mempool refuses** such outputs (`check_c4_output_policy` / `check_c5_output_policy`). The library has the same check:
+
+```python
+from tencoinlib import check_conditional_output_policy
+
+ok, reason = check_conditional_output_policy(out, next_height=tip + 1, last_block_time=tip_time)
+# (False, "C4 expiry height 100 is already past (next block is 151; no block can still redeem)")
+
+# or for a whole transaction, using the node's current position:
+rpc.check_output_policy(tx)        # [(output_index, ok, reason), ...] for every C4/C5 output
+```
+
+Outputs of other types always pass. Run it before broadcasting a funding transaction.
+
+### Describing an Output
+
+`describe_condition()` returns the same `condition` object the node prints for an output, computed locally from a parsed transaction. See [Conditional Outputs over RPC](#conditional-outputs-over-rpc) for the field list.
+
+```python
+from tencoinlib import describe_condition, parse_transaction
+
+tx = parse_transaction(raw_hex)
+describe_condition(tx.vout[0], current_height=tip + 1, current_time=tip_time)
+```
+
+---
+
+## TIMELOCK (C1) Outputs
+
+A **TIMELOCK** output (flag byte `0xC1`) cannot be spent before a block height or timestamp. (A shorter description lives under [Timelock Outputs](#timelock-outputs); this section is the complete reference.)
+
+### Overview
+
+```
+[value 8 B][0xC1][time_mode 1 B][lock_time 8 B][varint script_len][script_pubkey]
+```
+
+- `time_mode` is `0x01` (block height) or `0x02` (Unix timestamp); `lock_time` is the number, little-endian.
+- A spend is valid when the block that contains it has height (or timestamp) **≥ `lock_time`**.
+- `script_pubkey` is an ordinary owner. **No preimage is involved**: the owner spends with their normal signature once the lock has opened.
+
+| Owner script | Unlocking data |
+|---|---|
+| P2WPKH | `witness = [signature, pubkey]` |
+| P2PKH | `scriptSig = <signature> <pubkey>` |
+
+(The other owner types are listed under [Owners and Unlocking Data](#owners-and-unlocking-data).)
+
+### Creating a TIMELOCK Output
+
+```python
+from tencoinlib import TransactionBuilder
+
+builder = TransactionBuilder()
+builder.add_input(txid, vout, value, script_pubkey)
+
+builder.add_timelock_output("tc1q...", 1_000_000, lock_height=200_000)          # by block height
+builder.add_timelock_output("tc1q...", 1_000_000, lock_timestamp=1_830_297_600) # by Unix time
+
+builder.set_change_address("tc1q...")
+tx, fee = builder.build()
+```
+
+Pass `lock_height` **or** `lock_timestamp`, not both. The output is a `TimelockTxOut`. The node can also build the unsigned funding transaction: `rpc.create_timelock_output(from_address, to_address, amount, time_mode, lock_time)`.
+
+### Spending a TIMELOCK Output
+
+```python
+from tencoinlib import spend_conditional, conditional_utxo_from_output
+
+utxo = conditional_utxo_from_output(funding.txid(), 0, funding.vout[0])
+
+result = spend_conditional(
+    utxo, private_key, "tc1q...",
+    current_height=tip + 1,            # refuses with ConditionalPathError while still locked
+)
+rpc.send_raw_transaction(result.raw_transaction)
+```
+
+No secret is needed. `wallet.spend_conditional(utxo, "tc1q...", current_height=tip + 1)` works the same way. A C1 spend is also an ordinary spend: `TransactionBuilder` + `TransactionSigner` produce an identical transaction once the lock is open; `spend_conditional()` adds the lock check and the path logic.
+
+### Limitations
+
+- The library cannot check consensus for you. Pass `current_height` / `current_time`, and confirm with `rpc.test_mempool_accept()` before moving a large amount.
+- A timestamp lock is compared with the timestamp of the block that contains the spend; keep a margin of a few blocks around the boundary.
+
+---
+
+## TIMELOCK + HASHLOCK (C3) Outputs
+
+A **C3** output (flag byte `0xC3`) combines C1 and C2: the funds can only be spent **after the lock has opened *and* with the secret**. The owner signs as usual; the preimage is the extra item right before the script.
+
+### Overview
+
+```
+[value 8 B][0xC3][time_mode 1 B][lock_time 8 B][secret_hash 32 B][varint script_len][script_pubkey]
+```
+
+- `secret_hash = SHA-256(preimage)` (one round); the preimage is 1–64 bytes, exactly as for C2.
+- Spendable when **both** hold: block height (or timestamp) ≥ `lock_time`, **and** the spend reveals the preimage.
+- One owner (`script_pubkey`); no refund path. If the secret is lost, the funds are lost.
+
+| Owner script | Unlocking data |
+|---|---|
+| P2WPKH | `witness = [signature, pubkey, preimage]` |
+| P2PKH | `scriptSig = <signature> <pubkey> <preimage>` |
+
+**Typical uses:** a payment that cannot be claimed before a date even by the person who knows the secret; vesting; time-delayed escrow release.
+
+### Creating a C3 Output
+
+```python
+from tencoinlib import TransactionBuilder, generate_secret, hash_preimage
+
+secret = generate_secret()                 # keep it safe
+
+builder = TransactionBuilder()
+builder.add_input(txid, vout, value, script_pubkey)
+
+builder.add_timelock_hashlock_output(
+    address="tc1q...",                     # the OWNER
+    amount=1_000_000,
+    secret_hash=hash_preimage(secret),     # or preimage=... to let the builder hash it
+    lock_height=200_000,                   # or lock_timestamp=1_830_297_600
+)
+builder.set_change_address("tc1q...")
+tx, fee = builder.build()
+```
+
+Exactly one of `preimage` / `secret_hash`, and exactly one of `lock_height` / `lock_timestamp`, are required. The output is a `TimelockHashlockTxOut`. The node can also build the unsigned funding transaction: `rpc.create_conditional_output(from_address, to_address, amount, time_mode, lock_time, secret_hash)`.
+
+### Spending a C3 Output
+
+```python
+result = spend_conditional(
+    utxo, private_key, "tc1q...",
+    secret=tcs_secret,                     # required: every C3 spend needs the preimage
+    current_height=tip + 1,
+)
+```
+
+Or with a wallet: `wallet.spend_conditional(utxo, "tc1q...", secret=tcs_secret, current_height=tip + 1)`. A wrong secret raises `InvalidHashlockSecretError`; spending before the lock opens raises `ConditionalPathError`; a key that does not own the output raises `ConditionalSpendSigningError`. Nothing is signed in any of these cases.
+
+---
+
+## HASHLOCK + EXPIRY + REFUND (C4) Outputs
+
+A **C4** output (flag byte `0xC4`) is a hash-locked payment with a **deadline** and a **way back**: the recipient can claim it with the secret until the expiry; after that only the sender (or anyone the sender names) can take the funds back. It is the building block of atomic swaps and escrow-style payments.
+
+### Overview
+
+```
+[value 8 B][0xC4][secret_hash 32 B][time_mode 1 B][expiry_time 8 B]
+[varint refund_len][refund_script][varint script_len][script_pubkey]
+```
+
+| | Redeem | Refund |
+|---|---|---|
+| Valid when | block ≤ `expiry_time` | block > `expiry_time` |
+| Owner | `script_pubkey` | `refund_script` |
+| Needs the preimage | **yes** | **no** (and none is included) |
+
+- `expiry_time` is the **last** block (or timestamp) at which REDEEM is valid. The first REFUND block is `expiry_time + 1`.
+- The two owners may be different addresses (the normal case), or the same one.
+- `refund_script` must be non-empty and an owner type the node can spend: P2PKH, P2PK (valid key), P2SH, P2WPKH or P2WSH.
+- Because the node picks the path from the spending data (a matching preimage at the preimage position → REDEEM, otherwise → REFUND), no marker is needed.
+
+**Typical uses:** atomic swaps (the swap partner locks with the same `secret_hash` and a *shorter* expiry), payments to a counterparty who must reveal a secret in time, escrow with automatic return.
+
+### Creating a C4 Output
+
+```python
+from tencoinlib import TransactionBuilder, generate_secret, hash_preimage
+
+secret = generate_secret()
+
+builder = TransactionBuilder()
+builder.add_input(txid, vout, value, script_pubkey)
+
+builder.add_hashlock_expiry_output(
+    address="tc1q...",                     # REDEEM owner: signs and reveals the secret
+    amount=1_000_000,
+    refund_address="T...",                 # REFUND owner: takes the funds back after the expiry
+    secret_hash=hash_preimage(secret),
+    expiry_height=300_000,                 # or expiry_timestamp=1_900_000_000
+)
+builder.set_change_address("tc1q...")
+tx, fee = builder.build()
+```
+
+- Exactly one of `preimage` / `secret_hash`; exactly one of `expiry_height` / `expiry_timestamp`.
+- Exactly one of `refund_address` / `refund_script`. Use `refund_script` for a **P2PK** owner (`build_p2pk_script(pubkey)`) or any ready-made script.
+- The output is a `HashlockExpiryTxOut`; `out.script_pubkey` is the redeem owner, `out.refund_script` the refund owner.
+- The node can also build the unsigned funding transaction: `rpc.create_hashlock_expiry_output(from_address, to_address, refund_address, amount, secret_hash, time_mode, expiry_time)`.
+
+> **Check the output before you send the funding transaction** (see [Checking an Output Before You Send It](#checking-an-output-before-you-send-it-mempool-policy)). A C4 output with an expiry that already lies in the past can never be redeemed, and the node's mempool refuses it.
+
+### Redeeming (before the expiry)
+
+```python
+result = spend_conditional(
+    utxo, redeem_private_key, "tc1q...",
+    secret=tcs_secret,                     # reveals the preimage on-chain
+    current_height=tip + 1,                # must be <= expiry_time
+)
+```
+
+`path` defaults to `"redeem"` because a secret is given. The preimage becomes public when the transaction is broadcast; this is what lets a swap partner claim the other side.
+
+### Refunding (after the expiry)
+
+```python
+result = spend_conditional(
+    utxo, refund_private_key, "T...",
+    path="refund",                         # no secret
+    current_height=tip + 1,                # must be > expiry_time
+)
+```
+
+The refund owner signs with their own key; the spend contains **no** preimage. A refund cannot be made with the redeem key (and vice versa) unless both owners are the same.
+
+### Which Side Sees the Output
+
+For C4 and C5 the node lists the output under **both** owners' addresses (`listunspent`), tagged with `active_path`; `spendable` is relative to the address that asked: the redeem owner sees `spendable: true` only in the REDEEM zone, the refund owner only in the REFUND zone. See [Conditional Outputs over RPC](#conditional-outputs-over-rpc).
+
+### Limitations
+
+- The wallet cannot sign for an owner it does not hold keys for: `ConditionalSpendSigningError`. The refund owner usually is another wallet.
+- P2SH / P2WSH owners need their `redeem_script` / `witness_script` in the UTXO dictionary (`refund_redeem_script` / `refund_witness_script` for the refund owner). Multisig owners need at least `m` matching keys.
+- A single signature scheme is used throughout: `SIGHASH_ALL`.
+
+---
+
+## FULL CONDITIONAL (C5) Outputs
+
+A **C5** output (flag byte `0xC5`) is C4 with a **start lock**: nothing can be spent until `lock_time`, then the recipient can redeem until `expiry_time`, then only the refund owner can take the funds back. It covers all four conditions in one output.
+
+### Overview
+
+```
+[value 8 B][0xC5][time_mode 1 B][lock_time 8 B][secret_hash 32 B][expiry_time 8 B]
+[varint refund_len][refund_script][varint script_len][script_pubkey]
+```
+
+| Zone | When | Who can spend | Preimage |
+|---|---|---|---|
+| **LOCKED** | block < `lock_time` | nobody | – |
+| **REDEEM** | `lock_time` ≤ block ≤ `expiry_time` | `script_pubkey` | required |
+| **REFUND** | block > `expiry_time` | `refund_script` | none |
+
+- **One shared clock:** a single `time_mode` governs both `lock_time` and `expiry_time`; you cannot start with a height and end with a timestamp.
+- `lock_time <= expiry_time` is a consensus rule (checked when the output is created, parsed and spent). Equal values give a redeem window of exactly one block.
+- The refund zone is open to the refund owner **even if the output was never redeemable** — e.g. when the secret never arrived.
+
+**Typical uses:** a deal that starts at a fixed time (a delayed atomic swap), a prepaid claim window with automatic return, a time-boxed escrow.
+
+### Creating a C5 Output
+
+```python
+builder.add_timelock_hashlock_expiry_output(
+    address="tc1q...",                     # REDEEM owner
+    amount=1_000_000,
+    refund_address="T...",                 # REFUND owner
+    secret_hash=hash_preimage(secret),
+    lock_height=200_000,
+    expiry_height=300_000,
+)
+
+# by timestamps (both, never a mix):
+builder.add_timelock_hashlock_expiry_output(
+    "tc1q...", 1_000_000, refund_address="T...", secret_hash=hash_preimage(secret),
+    lock_timestamp=1_800_000_000, expiry_timestamp=1_900_000_000,
+)
+```
+
+- Pass **both** `lock_height` and `expiry_height`, **or** both `lock_timestamp` and `expiry_timestamp`. A mix is refused, as is `lock > expiry`.
+- The other arguments are the same as for C4 (`preimage` / `secret_hash`, `refund_address` / `refund_script`).
+- The output is a `TimelockHashlockExpiryTxOut`.
+- The node can also build the unsigned funding transaction: `rpc.create_full_lock_output(from_address, to_address, refund_address, amount, secret_hash, time_mode, lock_time, expiry_time)`.
+
+### Spending a C5 Output
+
+```python
+# REDEEM, inside the window
+spend_conditional(utxo, redeem_key, "tc1q...", secret=tcs_secret, current_height=tip + 1)
+
+# REFUND, after the expiry
+spend_conditional(utxo, refund_key, "T...", path="refund", current_height=tip + 1)
+```
+
+While the output is LOCKED both calls raise `ConditionalPathError("… still LOCKED …")`; the node refuses such a transaction with `C5 REDEEM rejected: height H < lock_time L (still LOCKED …)`.
+
+### Quick Reference: What to Pass
+
+| Type | `secret` | `path` | Signs |
+|---|---|---|---|
+| C1 | – | `None` / `"open"` | owner |
+| C2 | required | `None` / `"open"` | owner |
+| C3 | required | `None` / `"open"` | owner |
+| C4 / C5 REDEEM | required | `None` (with secret) / `"redeem"` | redeem owner |
+| C4 / C5 REFUND | – | `"refund"` (or `None` without secret) | refund owner |
+
+---
+
+## Conditional Outputs over RPC
+
+The node describes conditional outputs in several commands. The library turns each answer into a small immutable object with the node's own field names, a readable `describe()`, a `to_dict()` and the node's untouched dictionary in `.raw`. Every example below is the real output of the node's RPC code.
+
+```python
+from tencoinlib import RPCClient
+
+rpc = RPCClient(port=10111, token="...")
+```
+
+| Library method | Node command | Returns |
+|---|---|---|
+| `rpc.get_chain_position()` | `getblockchaininfo` | `ChainPosition` |
+| `rpc.list_unspent_conditional(address, …)` | `listunspent` (+ `getrawtransaction`) | `List[ConditionalUnspent]` |
+| `rpc.get_transaction_info(txid, verbosity=3)` | `gettransaction` | `DecodedTransaction` |
+| `rpc.get_raw_transaction_info(txid, verbosity=3)` | `getrawtransaction` | `DecodedTransaction` |
+| `rpc.decode_raw_transaction_info(tx_hex, verbosity=2)` | `decoderawtransaction` | `DecodedTransaction` |
+| `rpc.get_conditional_outputs(txid)` | `gettransaction` | `List[OutputInfo]` (conditional outputs only) |
+| `rpc.get_revealed_secrets(txid)` | `gettransaction` (verbosity 3) | `List[str]` |
+| `rpc.get_block_info(height=…, verbosity=1..3)` | `getblock` | `BlockInfo` |
+| `rpc.test_mempool_accept_info(tx_hex)` | `testmempoolaccept` | `MempoolAcceptResult` |
+| `rpc.test_mempool_accept_many([hex, …])` | `testmempoolaccept` | `List[MempoolAcceptResult]` |
+| `rpc.check_output_policy(tx_or_hex)` | `getblockchaininfo` | `[(index, ok, reason), …]` |
+| `rpc.create_timelock_output(…)` | `createtimelockoutput` | `CreatedOutputTransaction` (C1) |
+| `rpc.create_hashlock_output(…)` | `createhashlockoutput` | `CreatedOutputTransaction` (C2) |
+| `rpc.create_conditional_output(…)` | `createconditionaloutput` | `CreatedOutputTransaction` (C3) |
+| `rpc.create_hashlock_expiry_output(…)` | `createhashlockexpiryoutput` | `CreatedOutputTransaction` (C4) |
+| `rpc.create_full_lock_output(…)` | `createfulllockoutput` | `CreatedOutputTransaction` (C5) |
+
+### The `condition` Object
+
+Every conditional output in `vout` has a `condition` object; a standard output has `"condition": null`. `type` and `lock_type` are always equal and name the type. `flag` is the flag byte as hex.
+
+| `lock_type` | `flag` | Fields (verbosity 1) |
+|---|---|---|
+| `timelock` | `0xc1` | `lock_mode`, `lock_time`, `requires_preimage` (`false`), `datetime` in timestamp mode |
+| `hashlock` | `0xc2` | `secret_hash`, `requires_preimage` (`true`) |
+| `timelock_hashlock` | `0xc3` | `lock_mode`, `lock_time`, `secret_hash`, `requires_preimage` (`true`), `datetime` in timestamp mode |
+| `hashlock_expiry_refund` | `0xc4` | `secret_hash`, `expiry_mode`, `expiry_time`, `redeem_address`, `refund_address`, `refund_script`, `requires_preimage` (`true`: the redeem path), `datetime` in timestamp mode. The node repeats the expiry as `lock_mode` / `lock_time`. |
+| `timelock_hashlock_expiry_refund` | `0xc5` | `secret_hash`, `lock_mode`, `lock_time`, `expiry_mode`, `expiry_time`, `redeem_address`, `refund_address`, `refund_script`, `requires_preimage` (`true`), `lock_datetime` / `expiry_datetime` in timestamp mode |
+
+- `lock_mode` / `expiry_mode` are `"block_height"` or `"timestamp"`; `datetime` values are ISO-8601 UTC.
+- `refund_script` is the exact hex of the refund owner's script: it is right even for a P2PK owner, which has no address.
+- **Verbosity 2** adds the decoded scripts and the rules in words: `spendable_when` (C1, C3), `hash_algo`, `preimage_size`, `unlock_layout` (C2, C3), `redeem_scriptPubKey` / `refund_scriptPubKey`, `paths` and `owners` (C4, C5).
+- The live **zone** is not in `condition` (it changes with every block). It is in `vout[n].state` at verbosity 3 and in `listunspent`.
+
+`Condition` (`tencoinlib.rpc.Condition`) is the typed form: `.lock_type`, `.flag`, `.label`, `.lock_mode`, `.lock_time`, `.lock_datetime`, `.secret_hash`, `.expiry_mode`, `.expiry_time`, `.expiry_datetime`, `.redeem_address`, `.refund_address`, `.refund_script`, `.requires_preimage`, the verbosity-2 fields, `.has_refund_path`, `.describe()` and `.to_dict()`.
+
+The same object can be computed **offline** from a parsed output, identical to the node's:
+
+```python
+from tencoinlib import describe_condition, describe_state, parse_transaction
+
+tx = parse_transaction(raw_hex)
+describe_condition(tx.vout[0])                 # verbosity 1
+describe_condition(tx.vout[0], verbosity=2)    # + decoded scripts, paths, owners
+describe_state(tx.vout[0], next_height=151, tip_time=1_850_000_000)    # the node's vout[].state
+```
+
+#### `gettransaction` at verbosity 1: a C4 output
+
+```python
+info = rpc.get_transaction_info(txid, verbosity=1)       # DecodedTransaction
+for out in info.conditional_outputs:                     # List[OutputInfo]
+    print(out.n, out.value, out.condition.describe())
+```
+
+```json
+{
+  "value": 1000004,
+  "n": 4,
+  "scriptPubKey": "0014fc7250a211deddc70ee5a2738de5f07817351cef",
+  "condition": {
+    "type": "hashlock_expiry_refund",
+    "lock_type": "hashlock_expiry_refund",
+    "flag": "0xc4",
+    "secret_hash": "4d34a549a15fc088724c970e8eb8e86298c5ca864d2d50302f305f72e0fb6cb8",
+    "expiry_mode": "block_height",
+    "expiry_time": 200,
+    "lock_mode": "block_height",
+    "lock_time": 200,
+    "redeem_address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9",
+    "refund_address": "THYT6svFTwZUthMTJuXjnFVtYHNW3y2sLw",
+    "refund_script": "76a914531260aa2a199e228c537dfa42c82bea2c7c1f4d88ac",
+    "requires_preimage": true
+  }
+}
+```
+
+#### Verbosity 2: decoded scripts and rules
+
+The same output at verbosity 2 (`scriptPubKey` becomes an object, `condition` gains the rules):
+
+```json
+{
+  "value": 1000004,
+  "n": 4,
+  "scriptPubKey": {
+    "asm": "0 fc7250a211deddc70ee5a2738de5f07817351cef",
+    "hex": "0014fc7250a211deddc70ee5a2738de5f07817351cef",
+    "type": "witness_v0_keyhash",
+    "address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9"
+  },
+  "condition": {
+    "type": "hashlock_expiry_refund",
+    "lock_type": "hashlock_expiry_refund",
+    "flag": "0xc4",
+    "secret_hash": "4d34a549a15fc088724c970e8eb8e86298c5ca864d2d50302f305f72e0fb6cb8",
+    "expiry_mode": "block_height",
+    "expiry_time": 200,
+    "lock_mode": "block_height",
+    "lock_time": 200,
+    "redeem_address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9",
+    "refund_address": "THYT6svFTwZUthMTJuXjnFVtYHNW3y2sLw",
+    "refund_script": "76a914531260aa2a199e228c537dfa42c82bea2c7c1f4d88ac",
+    "requires_preimage": true,
+    "redeem_scriptPubKey": {
+      "asm": "0 fc7250a211deddc70ee5a2738de5f07817351cef",
+      "hex": "0014fc7250a211deddc70ee5a2738de5f07817351cef",
+      "type": "witness_v0_keyhash",
+      "address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9"
+    },
+    "refund_scriptPubKey": {
+      "asm": "OP_DUP OP_HASH160 531260aa2a199e228c537dfa42c82bea2c7c1f4d OP_EQUALVERIFY OP_CHECKSIG",
+      "hex": "76a914531260aa2a199e228c537dfa42c82bea2c7c1f4d88ac",
+      "type": "pubkeyhash",
+      "address": "THYT6svFTwZUthMTJuXjnFVtYHNW3y2sLw"
+    },
+    "paths": {
+      "redeem": {
+        "owner": "redeem",
+        "valid_when": "current <= expiry_time",
+        "needs_preimage": true,
+        "unlock_layout": "last item of the witness"
+      },
+      "refund": {
+        "owner": "refund",
+        "valid_when": "current > expiry_time",
+        "needs_preimage": false
+      }
+    },
+    "preimage_size": { "min": 1, "max": 64 },
+    "owners": [
+      { "role": "redeem", "address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9" },
+      { "role": "refund", "address": "THYT6svFTwZUthMTJuXjnFVtYHNW3y2sLw" }
+    ]
+  }
+}
+```
+
+`type` of a script is one of `pubkeyhash`, `scripthash`, `witness_v0_keyhash`, `witness_v0_scripthash`, `pubkey`, `nulldata`, `nonstandard`. `tencoinlib.transaction.decode` has the same decoder (`describe_script`, `script_to_asm`, `unlock_layout`).
+
+#### Verbosity 3: live state, `prevout` and `spend`
+
+At verbosity 3 each output also has a `state`, judged by the **next** block. For a C5 output in its REDEEM window:
+
+```json
+"state": {
+  "unspent": true,
+  "active_path": "redeem",
+  "refund_opens_in": { "unit": "blocks", "value": 50 }
+}
+```
+
+| Type | `state` fields |
+|---|---|
+| plain, C2 | `unspent` |
+| C1, C3 | `unspent`, `locked` and, while locked, `unlocks_in` |
+| C4 | `unspent`, `active_path` (`"redeem"` / `"refund"`) and, while REDEEM is open, `refund_opens_in` |
+| C5 | `unspent`, `active_path` (`"locked"` / `"redeem"` / `"refund"`), `unlocks_in` while locked, `refund_opens_in` until the expiry |
+| `OP_RETURN` | `unspendable` |
+
+`unlocks_in` and `refund_opens_in` are `{"unit": "blocks" | "seconds", "value": n}`: blocks counted from tip + 1, seconds from the tip block's timestamp; `refund_opens_in` counts to `expiry_time + 1`, the first refund block. `OutputState` has `.unspent`, `.locked`, `.unlocks_in`, `.active_path`, `.refund_opens_in`, `.unspendable`.
+
+Every **input** that spends a hash-locked output shows what the spend reveals. A C4 redeem seen at verbosity 3:
+
+```json
+{
+  "txid": "09e502671b293263b0b8163f3414a71e4d39fad5d886e53905fb95cd6f4c69be",
+  "vout": 4,
+  "scriptSig": { "asm": "", "hex": "" },
+  "secret": "TCS-IY6MDIJQZ6AAABK8YRO883ZTXKVQA1SB81EERTBM7ZO30YBWJS82EAW843CE",
+  "sequence": 4294967295,
+  "txinwitness": [
+    "3043022072…1a7414021f2e0ab5eadb8c00a24b0613fe21695a19d299529eaef0869b1f65a446a47cfd01",
+    "034f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aa",
+    "5443532d4959364d44494a515a36414141424b3859524f3838335a54584b565141315342383145455254424d375a4f33305942574a5338324541573834334345"
+  ],
+  "prevout": {
+    "value": 1000004,
+    "scriptPubKey": { "asm": "0 fc7250…351cef", "hex": "0014fc7250a211deddc70ee5a2738de5f07817351cef", "type": "witness_v0_keyhash", "address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9" },
+    "condition": { "type": "hashlock_expiry_refund", "flag": "0xc4", "…": "the condition of the output being spent" }
+  },
+  "spend": {
+    "condition_type": "hashlock_expiry_refund",
+    "path": "redeem",
+    "preimage": "5443532d4959364d44494a515a36414141424b3859524f3838335a54584b565141315342383145455254424d375a4f33305942574a5338324541573834334345",
+    "preimage_sha256_matches": true
+  }
+}
+```
+
+- `secret` is the revealed secret (printable text, otherwise hex). This is how the counterparty of a swap learns it: `rpc.get_revealed_secrets(txid)` returns the secrets of a transaction.
+- `spend.path` is `"redeem"` or `"refund"` for C4/C5 and absent for C2/C3. A refund has **no** `secret`. `spend.reason` explains a spend that does not look valid (for example no preimage found).
+
+```python
+info = rpc.get_transaction_info(txid)                  # verbosity 3
+for i in info.vin:
+    if i.spend:
+        print(i.spend.condition_type, i.spend.path, i.spend.preimage_sha256_matches)
+        print(i.prevout.condition.describe())
+print(info.revealed_secrets)
+```
+
+`DecodedTransaction` has `.txid`, `.version`, `.locktime`, `.size`, `.has_witness`, `.vin` (`InputInfo`: `.txid`, `.vout`, `.script_sig`, `.sequence`, `.witness`, `.secret`, `.prevout`, `.spend`), `.outputs` (`OutputInfo`: `.n`, `.value`, `.script_pubkey`, `.script`, `.script_type`, `.address`, `.condition`, `.state`), `.hex`, `.blockhash`, `.blockheight`, `.confirmations`, `.time`, `.blocktime`, `.confirmed`, `.in_mempool`, `.conditional_outputs` and `.revealed_secrets`.
+
+#### `getblock`
+
+```python
+block = rpc.get_block_info(height=10)                 # BlockInfo; verbosity 2 / 3: block.tx holds DecodedTransaction
+print(block.conditional_outputs)                      # {'c1': 3, 'c2': 1, 'c3': 2, 'c4': 3, 'c5': 3}
+```
+
+```json
+{
+  "height": 10,
+  "nTx": 1,
+  "tx": ["09e502671b293263b0b8163f3414a71e4d39fad5d886e53905fb95cd6f4c69be"],
+  "conditional_outputs": { "c1": 3, "c2": 1, "c3": 2, "c4": 3, "c5": 3 }
+}
+```
+
+(abridged; the answer also has `hash`, `confirmations`, `time`, `mediantime`, `bits`, `difficulty`, `chainwork`, …).
+
+### `listunspent`
+
+```python
+for u in rpc.list_unspent_conditional("tc1q...", only_spendable=True):    # List[ConditionalUnspent]
+    print(u.amount, u.condition.describe())
+
+utxo = u.to_utxo()                       # the dict spend_conditional() takes
+```
+
+`list_unspent_conditional(address=None, minconf=1, only_conditional=True, only_spendable=False, resolve=True, maxconf=9999999)`; `address` is one address or a list.
+
+A **C5** output seen by its redeem owner while REDEEM is active:
+
+```json
+{
+  "txid": "09e502671b293263b0b8163f3414a71e4d39fad5d886e53905fb95cd6f4c69be",
+  "vout": 5,
+  "address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9",
+  "scriptPubKey": "0014fc7250a211deddc70ee5a2738de5f07817351cef",
+  "amount": 0.01000005,
+  "confirmations": 141,
+  "spendable": true,
+  "solvable": true,
+  "safe": true,
+  "lock_type": "timelock_hashlock_expiry_refund",
+  "secret_hash": "4d34a549a15fc088724c970e8eb8e86298c5ca864d2d50302f305f72e0fb6cb8",
+  "lock_mode": "block_height",
+  "lock_time": 100,
+  "expiry_mode": "block_height",
+  "expiry_time": 200,
+  "redeem_address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9",
+  "refund_address": "THYT6svFTwZUthMTJuXjnFVtYHNW3y2sLw",
+  "active_path": "redeem",
+  "requires_preimage": true,
+  "owner_role": "redeem"
+}
+```
+
+(`amount` is in TEC in the node's answer; the client turns it into Tenos.) A **C4** output whose expiry has passed, listed for its **refund** owner:
+
+```json
+{
+  "txid": "09e502671b293263b0b8163f3414a71e4d39fad5d886e53905fb95cd6f4c69be",
+  "vout": 7,
+  "address": "THYT6svFTwZUthMTJuXjnFVtYHNW3y2sLw",
+  "scriptPubKey": "0014fc7250a211deddc70ee5a2738de5f07817351cef",
+  "amount": 0.01000007,
+  "confirmations": 141,
+  "spendable": true,
+  "solvable": true,
+  "safe": true,
+  "lock_type": "hashlock_expiry_refund",
+  "secret_hash": "4d34a549a15fc088724c970e8eb8e86298c5ca864d2d50302f305f72e0fb6cb8",
+  "expiry_mode": "block_height",
+  "expiry_time": 120,
+  "redeem_address": "tc1ql3e9pgs3mmwuwrh95fecme0s0qtn2880mxd5d9",
+  "refund_address": "THYT6svFTwZUthMTJuXjnFVtYHNW3y2sLw",
+  "active_path": "refund",
+  "requires_preimage": false,
+  "owner_role": "refund"
+}
+```
+
+What to know:
+
+- **C4 and C5 only carry a condition.** The node's `listunspent` describes C4 and C5 outputs; a C1, C2 or C3 output looks like an ordinary one (the amount is simply there). With `resolve=True` (default) the client fetches the funding transaction (`getrawtransaction`, once per txid), parses the output and finds every type, and `to_utxo()` is then exact. `resolve=False` costs no extra request and shows C4/C5 only.
+- **Both owners see C4/C5 outputs.** The output is listed for the redeem owner's address and for the refund owner's address. `spendable`, `active_path` and `requires_preimage` are relative to the address you asked for: the redeem owner is `spendable` only in the REDEEM zone, the refund owner only in the REFUND zone, and nobody while a C5 output is LOCKED. `owner_role` is `"redeem"`, `"refund"` or `"redeem+refund"` (both owners are the same address).
+- `spendable` for C1 / C3 reflects the lock; for C2 it only means "unspent": the secret is still needed.
+- `ConditionalUnspent` has `.txid`, `.vout`, `.amount` (Tenos), `.script_pubkey`, `.address`, `.confirmations`, `.spendable`, `.solvable`, `.safe`, `.owner_role`, `.condition`, `.output` (the parsed `TxOut` when resolved), `.is_conditional`, `.to_utxo(**extra)` and `.to_dict()`.
+- `to_utxo()` of a resolved entry carries every script exactly; add `redeem_script` / `witness_script` (and `refund_redeem_script` / `refund_witness_script`) through `extra` for P2SH / P2WSH owners.
+
+```python
+pos = rpc.get_chain_position()
+unspent = {u.amount: u for u in rpc.list_unspent_conditional("tc1q...")}
+result = spend_conditional(
+    unspent[1_000_004].to_utxo(), private_key, "tc1q...", secret=tcs_secret,
+    current_height=pos.next_height, current_time=pos.block_time,
+)
+```
+
+### `testmempoolaccept`
+
+```python
+res = rpc.test_mempool_accept_info(result.raw_transaction)     # MempoolAcceptResult
+if res:                                                         # truthy when allowed
+    rpc.send_raw_transaction(result.raw_transaction)
+else:
+    print(res.describe())                                       # "rejected: <reason>"
+```
+
+The node answers a list with one entry per transaction. Accepted (`fees.base` is in TEC; `res.fee` is the same amount in Tenos):
+
+```json
+[
+  {
+    "txid": "b9cff82f47c33af872eaff69b0e98854b3af833bf0b00ccae4f0e4f19940f237",
+    "allowed": true,
+    "reject-reason": null,
+    "fees": { "base": 2.52e-05 }
+  }
+]
+```
+
+Refused, with the node's reason (a C4 REDEEM after the expiry):
+
+```json
+[
+  {
+    "txid": "fd542abb2a5645e1066b11055da08f20a2bbb25dcde33a128eae94fee9cf971d",
+    "allowed": false,
+    "reject-reason": "C4 REDEEM rejected: height 151 > expiry 120 (expired — expiry is the last redeem block; only REFUND is valid now) (input 0)"
+  }
+]
+```
+
+The node applies the same rules as `sendrawtransaction` (signatures, spent outputs, and for conditional outputs the zone, time and preimage rules and the output policy for new C4/C5 outputs), and adds nothing: a `testmempoolaccept` that says `allowed` is what the mempool will accept at that moment. `rpc.test_mempool_accept(hex)` returns the first entry as a dict, `rpc.test_mempool_accept([hex, …])` the list.
+
+### `create*output`: unsigned funding transactions
+
+The node builds an **unsigned** transaction whose output 0 is the conditional output, funded by the plain UTXOs of `from_address` (change goes back to it). `amount` is in Tenos; `secret_hash` is the hex SHA-256 of the preimage (`hash_preimage(secret).hex()`); `time_mode` is `1` (block height) or `2` (Unix timestamp).
+
+```python
+from tencoinlib import hash_preimage
+
+h = hash_preimage(secret).hex()
+
+rpc.create_timelock_output(frm, to, 1_000_000, time_mode=1, lock_time=200_000)                 # C1
+rpc.create_hashlock_output(frm, to, 1_000_000, secret_hash=h)                                  # C2
+rpc.create_conditional_output(frm, to, 1_000_000, time_mode=1, lock_time=200_000, secret_hash=h)   # C3
+rpc.create_hashlock_expiry_output(frm, to, refund, 1_000_000, secret_hash=h,
+                                  time_mode=1, expiry_time=300_000)                            # C4
+rpc.create_full_lock_output(frm, to, refund, 1_000_000, secret_hash=h,
+                            time_mode=1, lock_time=200_000, expiry_time=300_000)               # C5
+```
+
+`to_address` is the REDEEM owner, `refund_address` the REFUND owner. Each call returns a `CreatedOutputTransaction`:
+
+```json
+{
+  "txid": "1c984c2569748bde82e3cc73e5aa8b9ca09eb182b999b4c74bd2bbe2437f5529",
+  "raw": "0100000001be694c6fcd95fb0539e586d8d5fa39…",
+  "inputs": 1,
+  "outputs": 1,
+  "note": "Transaction is UNSIGNED. Sign before submitting."
+}
+```
+
+```python
+created = rpc.create_full_lock_output(...)
+tx = created.transaction()           # the parsed Transaction
+out = created.output                 # TimelockHashlockExpiryTxOut (output 0)
+```
+
+The node refuses an impossible request with `InvalidParamsError` (a C5 with `lock_time > expiry_time`, a C4 whose expiry already lies in the past, an invalid address or secret hash, not enough funds). The creating commands build the same transactions as `TransactionBuilder.add_*_output()`; the builder does it locally and needs no node.
+
+**Sign and send:**
+
+```python
+from tencoinlib import TransactionSigner
+
+created = rpc.create_hashlock_expiry_output(frm, to, refund, 1_000_000, h, 1, expiry_height)
+assert all(ok for _, ok, _ in rpc.check_output_policy(created.transaction()))      # the output policy, run locally
+signed = TransactionSigner.sign_transaction(created.transaction(), utxos_of_the_inputs, [private_key])
+assert rpc.test_mempool_accept_info(signed.serialize().hex())
+rpc.send_raw_transaction(signed.serialize().hex())
+```
+
+### Full Example: an Atomic-Swap Style C4
+
+```python
+from tencoinlib import (
+    RPCClient, TransactionBuilder, TransactionSigner, generate_secret, hash_preimage, spend_conditional,
+)
+
+rpc = RPCClient(port=10111, token="...")
+pos = rpc.get_chain_position()
+
+# --- Alice locks 1 TEC for Bob: Bob has 500 blocks to reveal the secret, then Alice may refund ---
+secret = generate_secret()
+b = TransactionBuilder()
+b.add_input(txid, vout, value, script_pubkey)
+b.add_hashlock_expiry_output(
+    bob_address, 100_000_000, refund_address=alice_address,
+    secret_hash=hash_preimage(secret), expiry_height=pos.next_height + 500,
+)
+b.set_change_address(alice_address)
+tx, fee = b.build()
+
+for index, ok, reason in rpc.check_output_policy(tx):       # the node's output policy, run locally
+    assert ok, reason
+# ... sign the funding transaction (TransactionSigner) and send_raw_transaction ...
+
+# --- Bob redeems (reveals the secret) ---
+utxo = rpc.list_unspent_conditional(bob_address, only_spendable=True)[0].to_utxo()
+pos = rpc.get_chain_position()
+r = spend_conditional(utxo, bob_key, bob_address, secret=secret,
+                      current_height=pos.next_height, current_time=pos.block_time)
+assert rpc.test_mempool_accept_info(r.raw_transaction)
+rpc.send_raw_transaction(r.raw_transaction)
+
+# --- Alice learns the secret from the chain ---
+secrets = rpc.get_revealed_secrets(r.txid)
+
+# --- or, if Bob never does, after the expiry Alice takes it back ---
+utxo = rpc.list_unspent_conditional(alice_address, only_spendable=True)[0].to_utxo()
+r = spend_conditional(utxo, alice_key, alice_address, path="refund",
+                      current_height=pos.next_height, current_time=pos.block_time)
+rpc.send_raw_transaction(r.raw_transaction)
+```
+
+### Result Types
+
+| Type | Fields |
+|---|---|
+| `Condition` | see [The condition object](#the-condition-object) |
+| `OutputState` | `unspent`, `unspendable`, `locked`, `unlocks_in`, `active_path`, `refund_opens_in`, `raw` |
+| `OutputInfo` | `n`, `value`, `script_pubkey`, `script`, `script_type`, `address`, `condition`, `state`, `tmsg`, `raw` |
+| `InputInfo` | `txid`, `vout`, `script_sig`, `script_sig_asm`, `sequence`, `coinbase`, `witness`, `secret`, `prevout`, `spend`, `raw` |
+| `PrevOut` / `SpendInfo` | `value`, `script`, `condition` / `condition_type`, `path`, `preimage`, `preimage_sha256_matches`, `reason` |
+| `DecodedTransaction` | `txid`, `version`, `locktime`, `size`, `has_witness`, `vin`, `outputs`, `hex`, `blockhash`, `blockheight`, `confirmations`, `time`, `blocktime`, `is_tmsg`, `tmsg`, `raw`; `.confirmed`, `.in_mempool`, `.conditional_outputs`, `.revealed_secrets` |
+| `BlockInfo` | `hash`, `height`, `confirmations`, `version`, `merkleroot`, `time`, `mediantime`, `nonce`, `bits`, `difficulty`, `chainwork`, `n_tx`, `size`, `previousblockhash`, `nextblockhash`, `tx`, `conditional_outputs`, `raw`; `.txids` |
+| `ConditionalUnspent` | see [listunspent](#listunspent) |
+| `MempoolAcceptResult` | `allowed`, `txid`, `reject_reason`, `fee` (Tenos), `raw`; truthy when allowed; `.describe()` |
+| `CreatedOutputTransaction` | `txid`, `raw_transaction`, `inputs`, `outputs`, `note`, `raw`; `.transaction()`, `.output` |
+| `SignRawTransactionResult` | `raw`; `.hex`, `.complete`, `.errors` when the node provides them |
+| `HDAccountScan` / `HDChainScan` | `account`, `type`, `receive`, `change` / `path`, `last_active_index`, `next_unused_index`, `addresses_scanned`, `addresses` |
+| `ChainPosition` | `height`, `block_time`, `median_time`; `.next_height` |
+
+All of them are in `tencoinlib.rpc`, and `obj["key"]` / `obj.get("key")` read the node's untouched dictionary.
 
 ---
 
@@ -3592,6 +4621,17 @@ print(f"\nNext Receiving Address: {next_addr}")
 - **Returns**: `HashlockSpendResult` (`tx`, `raw_transaction`, `txid`, `fee`, `amount`, `change`, `secret_hash`)
 - **Raises**: same as `sign_hashlock_spend()`, plus `HashlockSpendBuildError`
 
+**`sign_conditional_spend(tx: Transaction, input_index: int, utxo: dict, secret: Union[str, bytes] = None, *, path: str = None, current_height: int = None, current_time: int = None, account: int = 0, change: int = 0, index: int = 0) -> Transaction`**
+- Sign input `input_index` as a spend of a C1–C5 UTXO (UNLOCKED required); `tx` is modified in place
+- The wallet offers its candidate keys and the ones that own the chosen path (redeem owner, or refund owner for `path="refund"`) are picked automatically
+- **Returns**: The same `Transaction`
+- **Raises**: `WalletLockedError`, `WalletError` (watch-only), `InvalidConditionalUTXOError`, `InvalidHashlockSecretError`, `ConditionalPathError`, `ConditionalSpendSigningError` (no wallet key owns the path, outpoint mismatch, missing script)
+
+**`spend_conditional(utxo: dict, destination: str, amount: int = None, fee: int = None, secret: Union[str, bytes] = None, *, path: str = None, fee_rate: int = None, change_address: str = None, current_height: int = None, current_time: int = None, account: int = 0, change: int = 0, index: int = 0) -> ConditionalSpendResult`**
+- Spend a C1–C5 UTXO end to end (UNLOCKED required): resolve path → build → sign → finalize (see [Conditional Outputs (C1–C5)](#conditional-outputs-c1c5))
+- **Returns**: `ConditionalSpendResult` (`tx`, `raw_transaction`, `txid`, `fee`, `amount`, `change`, `flag`, `path`, `secret_hash`)
+- **Raises**: same as `sign_conditional_spend()`, plus `ConditionalSpendBuildError`
+
 #### TMSG
 
 **`tmsg_public_key(address_type: str = "p2wpkh", account: int = 0, change: int = 0, index: int = 0) -> str`**
@@ -3682,6 +4722,34 @@ A TCE1 blob saved to disk uses the **`.tce`** extension (paralleling `.tcw`). `w
 - Provide exactly one of `preimage` or `secret_hash`
 - **Returns**: Self for method chaining
 - **Raises**: `TransactionBuilderError` if both or neither are given, the preimage/hash has the wrong size, the amount is below dust, or the address is invalid
+
+**`add_timelock_hashlock_output(address: str, amount: int, preimage: bytes = None, secret_hash: bytes = None, lock_height: int = None, lock_timestamp: int = None) -> TransactionBuilder`**
+- Add a TIMELOCK + HASHLOCK (`0xC3`) output: spendable only after the lock **and** with the preimage (see [C3](#timelock--hashlock-c3-outputs))
+- **Parameters**:
+  - `address` — Owner address (P2PKH, P2SH, P2WPKH or P2WSH)
+  - `amount` — Amount in Tenos (at least `DUST_LIMIT`)
+  - `preimage` / `secret_hash` — exactly one (as for `add_hashlock_output`)
+  - `lock_height` / `lock_timestamp` — exactly one; a timestamp typed as a height (or vice versa) is refused
+- **Returns**: Self for method chaining
+- **Raises**: `TransactionBuilderError`
+
+**`add_hashlock_expiry_output(address: str, amount: int, refund_address: str = None, preimage: bytes = None, secret_hash: bytes = None, expiry_height: int = None, expiry_timestamp: int = None, refund_script: bytes = None) -> TransactionBuilder`**
+- Add a HASHLOCK + EXPIRY + REFUND (`0xC4`) output: redeem with owner + preimage up to the expiry, refund by the refund owner after it (see [C4](#hashlock--expiry--refund-c4-outputs))
+- **Parameters**:
+  - `address` — REDEEM owner
+  - `refund_address` / `refund_script` — exactly one: the REFUND owner (use `refund_script` for a P2PK owner)
+  - `preimage` / `secret_hash` — exactly one
+  - `expiry_height` / `expiry_timestamp` — exactly one: the **last** block / timestamp at which REDEEM is valid
+- **Returns**: Self for method chaining
+- **Raises**: `TransactionBuilderError` (missing or conflicting arguments, a refund script that is not a spendable owner type, invalid address, amount below dust)
+
+**`add_timelock_hashlock_expiry_output(address: str, amount: int, refund_address: str = None, preimage: bytes = None, secret_hash: bytes = None, lock_height: int = None, expiry_height: int = None, lock_timestamp: int = None, expiry_timestamp: int = None, refund_script: bytes = None) -> TransactionBuilder`**
+- Add a TIMELOCK + HASHLOCK + EXPIRY + REFUND (`0xC5`) output: LOCKED until the lock, REDEEM until the expiry, then REFUND (see [C5](#full-conditional-c5-outputs))
+- **Parameters**: as for C4, plus the start lock. Pass `lock_height` **and** `expiry_height`, or `lock_timestamp` **and** `expiry_timestamp` (one shared clock, never a mix); `lock <= expiry` is required
+- **Returns**: Self for method chaining
+- **Raises**: `TransactionBuilderError`
+
+`get_summary()` additionally reports `timelock_hashlock_outputs_count`, `hashlock_expiry_outputs_count`, `full_conditional_outputs_count` and the lists `timelock_hashlock_outputs`, `hashlock_expiry_outputs`, `full_conditional_outputs`. `build()` writes outputs in this order: standard, C1, C2, C3, C4, C5, `OP_RETURN`, change.
 
 **`op_return(data: Union[str, bytes]) -> TransactionBuilder`**
 - Add an `OP_RETURN` output (value 0). Strings are UTF-8 encoded
@@ -3855,51 +4923,99 @@ SegWit transaction signer (BIP-143) for P2WPKH addresses.
 
 ### RPCClient Class
 
+Protocol, authentication, errors, units and verbosity are described in [RPC Client](#rpc-client). Every method takes the node's parameters by name; `None` means "the node's default". Amounts are in **Tenos**.
+
 #### Constructor
 
-**`RPCClient(host: str = "127.0.0.1", port: int = 10111, token: str = "", timeout: int = 30, use_ssl: bool = False)`**
-- Initialize RPC client
-- Tests connection on initialization
-
-#### Wallet Methods
-
-- `get_balance(address: str) -> int`
-- `list_unspent(address: str, minconf: int = 1) -> List[Dict]`
-
-#### Transaction Methods
-
-- `send_raw_transaction(tx_hex: str) -> str`
-- `test_mempool_accept(tx_hex: str) -> Dict`
-- `get_transaction(txid: str) -> Dict`
-- `get_raw_transaction(txid: str) -> str`
-- `decode_raw_transaction(tx_hex: str) -> Dict`
+**`RPCClient(host: str = "127.0.0.1", port: int = 10111, token: str = "", timeout: int = 30, use_ssl: bool = False, *, user: str = None, password: str = None, connect: bool = True)`**
+- Token authentication (`token`) or user / password authentication (`user`, `password`, sent as an HTTP Basic header)
+- `connect=True` checks the connection once; `ConnectionError` if the node cannot be reached
+- **`call(method: str, **params) -> Any`** — any node command, the answer untouched (units as the node sends them)
 
 #### Blockchain Methods
 
+- `get_blockchain_info() -> Dict` — `getblockchaininfo`
 - `get_block_count() -> int`
 - `get_best_block_hash() -> str`
-- `get_block(block_hash: str = None, height: int = None) -> Dict`
-- `get_block_header(block_hash: str) -> Dict`
-- `get_blockchain_info() -> Dict`
+- `get_block(block_hash: str = None, height: int = None, verbosity: int = 1) -> Dict | str` — `getblock`; verbosity 0 is raw hex
+- `get_block_info(block_hash: str = None, height: int = None, verbosity: int = 1) -> BlockInfo` — typed, with `conditional_outputs`
+- `get_block_hash(height: int) -> str`
+- `get_block_header(block_hash: str, verbose: bool = True) -> Dict | str`
+- `get_difficulty() -> float`
+- `get_block_stats(block_hash: str = None, height: int = None) -> Dict`
+- `get_chain_tips() -> List[Dict]`
+- `get_chain_tx_stats(nblocks: int = 100) -> Dict`
+- `get_txout_set_info(hash_type: str = "hash_serialized_3") -> Dict`
+- `verify_chain(checklevel: int = 3, nblocks: int = 6, verbose: bool = False) -> bool | Dict`
+- `get_chain_position() -> ChainPosition` — tip height and tip block timestamp from one call
+
+#### Mempool Methods
+
 - `get_mempool_info() -> Dict`
-- `get_raw_mempool() -> Dict`
+- `get_raw_mempool(verbose: bool = False)`, `get_mempool(verbose: bool = True)`, `get_raw_mempool_hex(verbose: bool = True)`
+- `send_raw_transaction(tx_hex: str, maxfeerate: float = None) -> str` — returns the txid; `InvalidParamsError` if refused
+- `test_mempool_accept(tx_hex: str | List[str]) -> Dict | List[Dict]` — the node's entries (`txid`, `allowed`, `reject-reason`, `fees.base` in TEC)
+- `test_mempool_accept_info(tx_hex: str) -> MempoolAcceptResult`, `test_mempool_accept_many(tx_hexes) -> List[MempoolAcceptResult]`
+- `estimate_fee(blocks: int = None) -> Dict`
 
 #### Network Methods
 
-- `get_peer_info() -> List[Dict]`
-- `get_network_info() -> Dict`
+- `get_network_info() -> Dict`, `get_peer_info() -> List[Dict]`
+- `add_node(node: str, command: str = "add")`, `disconnect_node(node: str)`
+- `set_ban(subnet: str, command: str, bantime: int = 0, absolute: bool = False)`, `list_banned()`, `clear_banned()`
+- `get_addrman_info() -> Dict`, `get_added_node_info(node: str = None)`
 
 #### Mining Methods
 
-- `get_work() -> Dict`
-- `submit_block(block_hex: str) -> Dict`
+- `get_block_template() -> Dict`, `get_work() -> Dict`
+- `submit_block(block_hex: str, parameters=None)` — `None` on success, else a reason
+
+#### Address and Balance Methods
+
+- `get_balance(address: str, minconf: int = 1) -> int` — Tenos
+- `get_received_by_address(address: str, minconf: int = 1) -> int` — Tenos
+- `list_unspent(address: str | List[str] = None, minconf: int = 1, maxconf: int = 9999999) -> List[Dict]` — `amount` and `value` in Tenos
+- `list_unspent_raw(...) -> List[Dict]` — the node's answer (TEC floats)
+- `validate_address(address: str) -> Dict`, `get_address_info(address: str) -> Dict`, `get_descriptor_info(descriptor: str) -> Dict`
+- `scan_hd_account(xpub: str, type: str = None, account: int = 0, gap_limit: int = None) -> HDAccountScan`
+- `get_public_key(address: str) -> PublicKeyInfo` — node command `getpublickey`: the public key an address revealed on-chain, verified against the address. Raises `PublicKeyNotFoundError` if the address never spent, `PublicKeyVerificationError` if the node's key does not match the address
+
+#### Transaction Methods
+
+- `get_transaction(txid: str, verbosity: int = 1) -> Dict | str`
+- `get_raw_transaction(txid: str, verbosity: int = 0) -> str | Dict`
+- `decode_raw_transaction(tx_hex: str, verbosity: int = 1) -> Dict`
+- `get_transaction_info(txid: str, verbosity: int = 3) -> DecodedTransaction`, `get_raw_transaction_info(txid, verbosity=3)`, `decode_raw_transaction_info(tx_hex, verbosity=2)`
+- `create_raw_transaction(inputs: List[Dict], outputs: Dict[str, int]) -> str` — outputs in Tenos
+- `sign_raw_transaction(tx_hex: str, signers: str | List[str], allow_insecure: bool = False) -> SignRawTransactionResult` — **sends private keys to the node**; refused over plain HTTP to a remote host
+
+#### Conditional Output Methods
+
+See [Conditional Outputs over RPC](#conditional-outputs-over-rpc) for the field lists and real examples.
+
+- `list_unspent_conditional(address: str | List[str] = None, minconf: int = 1, only_conditional: bool = True, only_spendable: bool = False, resolve: bool = True, maxconf: int = 9999999) -> List[ConditionalUnspent]` — `listunspent` with the condition of every type; `.to_utxo()` gives the dict the spending functions take
+- `get_conditional_outputs(txid: str, verbosity: int = 3) -> List[OutputInfo]` — only the C1–C5 outputs of a transaction
+- `get_revealed_secrets(txid: str) -> List[str]` — the secrets a transaction reveals
+- `check_output_policy(tx_or_hex) -> List[Tuple[int, bool, str]]` — the node's mempool output policy for new C4/C5 outputs, run locally against the current chain position
+- `create_timelock_output(from_address, to_address, amount, time_mode, lock_time) -> CreatedOutputTransaction` — C1
+- `create_hashlock_output(from_address, to_address, amount, secret_hash) -> CreatedOutputTransaction` — C2
+- `create_conditional_output(from_address, to_address, amount, time_mode, lock_time, secret_hash) -> CreatedOutputTransaction` — C3
+- `create_hashlock_expiry_output(from_address, to_address, refund_address, amount, secret_hash, time_mode, expiry_time) -> CreatedOutputTransaction` — C4
+- `create_full_lock_output(from_address, to_address, refund_address, amount, secret_hash, time_mode, lock_time, expiry_time) -> CreatedOutputTransaction` — C5
 
 #### Utility Methods
 
-- `validate_address(address: str) -> Dict`
-- `estimate_fee(blocks: int = 6) -> Dict`
-- `get_difficulty() -> Dict`
-- `get_public_key(address: str) -> PublicKeyInfo` — node command `getpublickey`: the public key an address revealed on-chain, verified against the address. Raises `PublicKeyNotFoundError` if the address never spent, `PublicKeyVerificationError` if the node's key does not match the address
+- `get_info() -> Dict`, `uptime() -> float`, `help(command: str = None)`, `get_commands() -> List[str]`, `stop()`
+- `decode_script(script_hex: str, scriptsig: str = None) -> Dict` — decoded locally (`{asm, hex, type, address?}`)
+
+#### Conversion Helpers
+
+```python
+from tencoinlib.rpc import tec_to_tenos, tenos_to_tec_float, TENOS_PER_TEC
+
+tec_to_tenos(0.29)            # 29000000 (exact, through the decimal repr)
+tenos_to_tec_float(29000000)  # the float that survives the node's int(x * 1e8)
+```
 
 ### Script Building Functions
 
@@ -4084,6 +5200,99 @@ from tencoinlib.transaction.hashlock import normalize_hashlock_utxo, PreparedHas
 **`spend_hashlock(utxo: dict, private_key: bytes, destination: str, amount: int = None, fee: int = None, secret: Union[str, bytes] = None, *, fee_rate: int = None, change_address: str = None) -> HashlockSpendResult`**
 - Build, sign (with an explicit key) and finalize in one call; `secret` is required
 - **Returns**: `HashlockSpendResult` (`tx`, `raw_transaction`, `txid`, `fee`, `amount`, `change`, `secret_hash`)
+
+### Conditional Module
+
+```python
+from tencoinlib import (
+    normalize_conditional_utxo, conditional_utxo_from_output, spend_zone, describe_condition,
+    check_conditional_output_policy, resolve_spend_path, build_conditional_spend,
+    sign_conditional_input, finalize_conditional_spend, spend_conditional,
+    ConditionalUTXO, ConditionalSpendResult,
+)
+```
+
+All functions work for C1–C5. See [Conditional Outputs (C1–C5)](#conditional-outputs-c1c5) for the concepts.
+
+#### normalize_conditional_utxo
+
+**`normalize_conditional_utxo(utxo: Union[dict, ConditionalUTXO]) -> ConditionalUTXO`**
+- Validate a UTXO dict and return it in canonical form: `txid`, `vout`, `value`, `flag`, `script_pubkey`, `time_mode`, `lock_time`, `expiry_time`, `secret_hash`, `refund_script` (fields a type does not have are `None`; properties `type_name`, `condition_flag`, `has_refund_path`, `needs_preimage_always`)
+- Accepts your own dict, a `listunspent` entry (`amount`, `scriptPubKey`, `lock_type`, `lock_mode` / `expiry_mode`, `refund_address` …) or the dict of `conditional_utxo_from_output()`
+- **Raises**: `InvalidConditionalUTXOError` (not C1–C5, missing or bad fields, a C5 with `lock_time > expiry_time`, unsupported owner script)
+
+#### conditional_utxo_from_output
+
+**`conditional_utxo_from_output(txid: str, vout: int, out: TxOut, **extra) -> dict`**
+- Build the UTXO dict of a parsed conditional output; `extra` is merged in (`redeem_script`, `witness_script`, …)
+- **Raises**: `InvalidConditionalUTXOError` for a standard output
+
+#### spend_zone
+
+**`spend_zone(obj, current_height: int = None, current_time: int = None) -> Optional[str]`**
+- The zone of an output (`TxOut`, `ConditionalUTXO` or dict): `"locked"`, `"open"`, `"redeem"` or `"refund"`; `None` when the number it needs is not given
+- `current_height` = tip + 1 (height mode); `current_time` = tip block timestamp (timestamp mode)
+
+#### describe_condition
+
+**`describe_condition(obj, current_height: int = None, current_time: int = None) -> dict`**
+- The node's `condition` object for an output, computed locally (identical to the node's own); `active_path` and `requires_preimage` need the chain position
+
+#### check_conditional_output_policy
+
+**`check_conditional_output_policy(out: TxOut, next_height: int, last_block_time: int) -> Tuple[bool, str]`**
+- The node's mempool-only standardness check for a new C4/C5 output (unsupported owner scripts, an expiry already past, a timestamp in a height field, `lock > expiry`); other types always pass
+
+#### resolve_spend_path
+
+**`resolve_spend_path(utxo, secret=None, path: str = None, current_height: int = None, current_time: int = None) -> str`**
+- Decide `"open"` (C1–C3), `"redeem"` or `"refund"` (C4/C5) and check it against the chain position when given
+- **Raises**: `ConditionalPathError` (path does not exist for the type, zone closed, LOCKED), `InvalidHashlockSecretError` (a needed secret is missing)
+
+#### build_conditional_spend
+
+**`build_conditional_spend(utxo: dict, destination: str, amount: int = None, fee: int = None, secret: Union[str, bytes] = None, *, path: str = None, fee_rate: int = None, change_address: str = None, current_height: int = None, current_time: int = None) -> Transaction`**
+- Build the **unsigned** transaction spending one C1–C5 UTXO. The fee estimate uses the real unlocking size of the chosen owner type (signatures, public keys, preimage, script)
+- **Raises**: `InvalidConditionalUTXOError`, `InvalidHashlockSecretError`, `ConditionalPathError`, `ConditionalSpendBuildError`
+
+#### sign_conditional_input
+
+**`sign_conditional_input(tx: Transaction, input_index: int, utxo: dict, private_keys, secret=None, *, path: str = None, current_height: int = None, current_time: int = None) -> Transaction`**
+- Sign input `input_index` in place. `private_keys` is one key (bytes / hex / WIF) or a list; the keys that own the chosen path are selected automatically (multisig owners need at least `m`). The preimage is placed right before the script; a REFUND never contains one
+- **Raises**: `InvalidConditionalUTXOError`, `InvalidHashlockSecretError`, `ConditionalPathError`, `ConditionalSpendSigningError`
+
+#### finalize_conditional_spend
+
+**`finalize_conditional_spend(tx: Transaction) -> str`**
+- Same checks as `finalize_hashlock_spend()`; returns the raw hex
+
+#### spend_conditional
+
+**`spend_conditional(utxo: dict, private_keys, destination: str, amount: int = None, fee: int = None, secret=None, *, path: str = None, fee_rate: int = None, change_address: str = None, current_height: int = None, current_time: int = None) -> ConditionalSpendResult`**
+- Resolve the path, build, sign (with explicit keys) and finalize in one call
+- **Returns**: `ConditionalSpendResult` (`tx`, `raw_transaction`, `txid`, `fee`, `amount`, `change`, `flag`, `path`, `secret_hash`)
+
+### Output Classes
+
+```python
+from tencoinlib import (
+    TimelockTxOut, HashlockTxOut, TimelockHashlockTxOut, HashlockExpiryTxOut,
+    TimelockHashlockExpiryTxOut, parse_transaction,
+)
+```
+
+| Class | Constructor |
+|---|---|
+| `TimelockTxOut` | `(value, script_pubkey, time_mode, lock_time)` |
+| `HashlockTxOut` | `(value, script_pubkey, secret_hash)` |
+| `TimelockHashlockTxOut` | `(value, script_pubkey, time_mode, lock_time, secret_hash)` |
+| `HashlockExpiryTxOut` | `(value, script_pubkey, secret_hash, time_mode, expiry_time, refund_script)` |
+| `TimelockHashlockExpiryTxOut` | `(value, script_pubkey, secret_hash, time_mode, lock_time, expiry_time, refund_script)` |
+
+- Constructors raise `ValueError` for an invalid `time_mode`, a time outside `0 … 2**63 − 1`, a `secret_hash` that is not 32 bytes, an empty `refund_script`, a C5 with `lock_time > expiry_time`, or a negative value.
+- `serialize()` writes the on-chain layout shown in each section; `parse_transaction()` reads every type and applies the node's rules (reserved flags `0xC6`–`0xCF`, `time_mode`, C5 window and refund script checks, truncation → `ValueError`).
+- A **standard** output whose script is 193–207 bytes long is written with the `0xFD` length form (as the node does) so its length byte can never be mistaken for a conditional flag.
+- Helpers: `serialize_output_script()` (in `tencoinlib.transaction.core`), `owner_script_kind(script)` → `"p2pkh" | "p2pk" | "p2sh" | "p2wpkh" | "p2wsh" | None`, `build_p2pk_script(pubkey)`, `script_to_address(script)`.
 
 ### Secret Module
 
@@ -4449,6 +5658,41 @@ except HashlockError as e:
 
 Errors from `add_hashlock_output()` (creating a HASHLOCK output) are `TransactionBuilderError`; the `TCS-` helpers (`secret_to_preimage()`, `check_secret()`, ...) raise `SecretError`.
 
+### Conditional Errors
+
+```
+ConditionalError(HashlockError)                          base class (so `except HashlockError` also catches these)
+├── InvalidConditionalUTXOError(ValueError)              not a usable C1-C5 UTXO (wrong flag, missing / bad fields, unsupported owner script)
+├── ConditionalSpendBuildError(ValueError)               bad destination / amount / fee, missing script for the fee estimate, cannot build
+├── ConditionalSpendSigningError(SigningError)           no key owns the chosen path, missing / wrong redeem or witness script, outpoint mismatch
+└── ConditionalPathError(ValueError)                     the path does not exist for the type, or its zone is closed (LOCKED / expired / not yet expired)
+```
+
+A wrong or missing secret raises `InvalidHashlockSecretError` (the same class as for C2).
+
+```python
+from tencoinlib import (
+    ConditionalError, ConditionalPathError, ConditionalSpendSigningError,
+    InvalidConditionalUTXOError, InvalidHashlockSecretError, spend_conditional,
+)
+
+try:
+    result = spend_conditional(utxo, key, destination, secret=secret,
+                               current_height=pos.next_height, current_time=pos.block_time)
+except ConditionalPathError as e:
+    print(f"Wrong moment: {e}")                 # LOCKED, expired, or not expired yet
+except InvalidHashlockSecretError as e:
+    print(f"Secret problem: {e}")
+except ConditionalSpendSigningError as e:
+    print(f"Cannot sign: {e}")                  # this key does not own the chosen path
+except InvalidConditionalUTXOError as e:
+    print(f"Not a spendable conditional UTXO: {e}")
+except ConditionalError as e:
+    print(f"Conditional error: {e}")
+```
+
+Errors from the `add_*_output()` builder methods are `TransactionBuilderError`; the output classes and `parse_transaction()` raise `ValueError`.
+
 ### WIF Errors
 
 ```python
@@ -4498,13 +5742,25 @@ except tmsg.TMSGFormatError:
 
 ### RPC Errors
 
+```
+RPCError
+├── ConnectionError                the node cannot be reached
+├── TimeoutError                   no answer within `timeout`
+├── AuthenticationError            HTTP 403 / code -18
+│   ├── RateLimitError             "Rate limit exceeded"
+│   └── IPNotAllowedError          "IP ... not allowed for RPC access"
+├── InvalidMethodError             code -32601: the node does not know the command
+├── ResponseError                  the node answered with an error, or the answer is unusable (.code, .message)
+│   ├── InvalidParamsError         code -32602: bad parameter, "Transaction not found", rejected transaction ...
+│   └── InternalNodeError          code -32603
+├── PublicKeyNotFoundError         getpublickey: the address never spent, so no key is on-chain
+└── PublicKeyVerificationError     getpublickey: the node's key does not match the address
+```
+
 ```python
 from tencoinlib.rpc import (
-    RPCClient,
-    ConnectionError,
-    AuthenticationError,
-    TimeoutError,
-    ResponseError,
+    RPCClient, RPCError, ConnectionError, AuthenticationError, RateLimitError, TimeoutError,
+    InvalidParamsError, InvalidMethodError, ResponseError,
     PublicKeyNotFoundError,        # getpublickey: the address never spent, so no key is on-chain
     PublicKeyVerificationError     # getpublickey: the node's key does not match the address
 )
@@ -4515,7 +5771,11 @@ except ConnectionError as e:
     print(f"Connection error: {e}")
 
 try:
-    balance = rpc.get_balance("tc1q...")
+    txid = rpc.send_raw_transaction(raw_hex)
+except InvalidParamsError as e:
+    print(f"Refused by the node ({e.code}): {e.message}")      # e.g. "C4 REDEEM rejected: height 301 > expiry 300 ..."
+except RateLimitError:
+    print("Too many requests, retry later")
 except AuthenticationError:
     print("Authentication failed")
 except TimeoutError:
@@ -4596,6 +5856,28 @@ from tencoinlib.constants import (
     SECRET_TOTAL_LENGTH,      # 64 characters in total (the prefix is counted)
 )
 ```
+
+### Conditional Output Constants
+
+```python
+from tencoinlib import (
+    COND_FLAG_TIMELOCK,            # 0xC1 - C1 TIMELOCK
+    COND_FLAG_HASHLOCK,            # 0xC2 - C2 HASHLOCK
+    COND_FLAG_TIMELOCK_HASHLOCK,   # 0xC3 - C3 TIMELOCK + HASHLOCK
+    COND_FLAG_HASHLOCK_EXPIRY,     # 0xC4 - C4 HASHLOCK + EXPIRY + REFUND
+    COND_FLAG_FULL,                # 0xC5 - C5 TIMELOCK + HASHLOCK + EXPIRY + REFUND
+    COND_FLAGS,                    # (0xC1, ..., 0xC5)
+    COND_TYPE_NAMES,               # {0xC1: "timelock", ..., 0xC5: "timelock_hashlock_expiry_refund"}
+    TIMELOCK_MODE_HEIGHT,          # 0x01 - times are block heights
+    TIMELOCK_MODE_TIMESTAMP,       # 0x02 - times are Unix timestamps
+    MAX_LOCK_TIME,                 # 2**63 - 1 - largest lock_time / expiry_time the node accepts
+    LOCKTIME_THRESHOLD,            # 500_000_000 - below: height, at or above: timestamp
+    PATH_LOCKED, PATH_OPEN, PATH_REDEEM, PATH_REFUND,   # "locked", "open", "redeem", "refund"
+)
+from tencoinlib.constants import COND_FLAG_RESERVED_RANGE   # range(0xC6, 0xD0) - rejected by the node
+```
+
+`COND_TYPE_NAMES` holds the names the node reports as `lock_type`.
 
 ### Address Constants
 
@@ -4755,6 +6037,43 @@ from tencoinlib.constants import (
 
 6. **Remember that both halves are needed**
    - To let someone claim a HASHLOCK output, lock it to their address *and* give them the secret
+
+### Conditional Outputs (C1–C5)
+
+1. **Always pass the chain position when you spend**
+   ```python
+   pos = rpc.get_chain_position()
+   spend_conditional(utxo, key, destination, secret=secret,
+                     current_height=pos.next_height, current_time=pos.block_time)
+   ```
+   - A closed zone then raises `ConditionalPathError` before anything is signed, instead of producing a transaction the node will refuse
+
+2. **Check new C4/C5 outputs before you broadcast the funding transaction**
+   - `rpc.check_output_policy(tx)` (or `check_conditional_output_policy()`): consensus only checks a C4/C5 output when it is spent, so an unspendable one would be accepted into a block and the funds lost; the node's mempool refuses it, and so does this check
+
+3. **Leave a safety margin around the boundaries**
+   - `expiry_time` is the *last* redeem block; the first refund block is `expiry_time + 1`. A transaction that is valid in the next block may be mined later. Do not redeem in the last block or two before an expiry, and in a swap give the counterparty's lock a shorter expiry than your own
+
+4. **Prefer block heights for short windows**
+   - Timestamp windows are compared with the timestamp of the block that contains the spend, which is not under your control
+
+5. **Pass `secret` only where it belongs**
+   - C2, C3 and the REDEEM path need it; a REFUND never includes it. With `path=None`, a secret means REDEEM and no secret means REFUND
+
+6. **Give script-hash owners their scripts**
+   - P2SH / P2WSH owners need `redeem_script` / `witness_script` in the UTXO dict (`refund_redeem_script` / `refund_witness_script` for the refund owner); a P2PK refund owner needs `refund_script` instead of `refund_address`
+
+7. **Confirm with the node before moving a large amount**
+   - `rpc.test_mempool_accept_info(raw_tx)` applies exactly the rules `send_raw_transaction` applies (inputs, signatures, and for every conditional type the zone, time and preimage rules plus the output policy for new C4/C5 outputs)
+
+8. **Read amounts in Tenos, send them in Tenos**
+   - The client converts the node's TEC floats (`getbalance`, `listunspent`, fees) to Tenos and your Tenos to the TEC floats the node expects (`create_raw_transaction`), without losing a Teno to float rounding
+
+9. **List with `resolve=True` unless you only need C4/C5**
+   - The node's `listunspent` describes C4 and C5 outputs only; `list_unspent_conditional()` looks the funding transaction up so that C1, C2 and C3 outputs are found too and `to_utxo()` is exact
+
+10. **Do not send private keys to a node you do not control**
+    - `sign_raw_transaction()` sends keys to the node and is refused over plain HTTP to a remote host; sign locally instead
 
 ### Performance
 

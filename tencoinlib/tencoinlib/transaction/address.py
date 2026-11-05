@@ -1,7 +1,7 @@
 from typing import Optional, Tuple
 from ..utils import (
-    bech32_decode, convert_bits, 
-    b58decode, sha256d, hash160
+    bech32_decode, convert_bits, bech32_encode,
+    b58decode, sha256d, hash160, base58check_encode
 )
 from ..constants import MAINNET_HRP, P2PKH_VERSION, P2SH_VERSION
 
@@ -144,3 +144,28 @@ def get_address_type(address: str) -> Optional[str]:
         return addr_type
     except AddressError:
         return None
+
+
+def script_to_address(script: bytes) -> Optional[str]:
+    """
+    Address that a standard owner script pays to, or None if it has none.
+
+    P2PKH -> ``T...``, P2SH -> ``M...``, P2WPKH / P2WSH -> ``tc1q...``.
+    P2PK has no address of its own; like the node, the P2PKH-style address of the
+    key's HASH160 is returned (the address the node indexes the output under).
+    Returns None for scripts that are not a spendable owner type (e.g. OP_RETURN).
+    """
+    from .script import owner_script_kind
+
+    script = bytes(script)
+    kind = owner_script_kind(script)
+    if kind is None:
+        return None
+    if kind == "p2pkh":
+        return base58check_encode(P2PKH_VERSION, script[3:23])
+    if kind == "p2sh":
+        return base58check_encode(P2SH_VERSION, script[2:22])
+    if kind in ("p2wpkh", "p2wsh"):
+        return bech32_encode(MAINNET_HRP, [0] + convert_bits(list(script[2:]), 8, 5, True))
+    # p2pk
+    return base58check_encode(P2PKH_VERSION, hash160(script[1:-1]))

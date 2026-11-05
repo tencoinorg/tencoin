@@ -171,3 +171,57 @@ def pubkey_to_p2sh_p2wpkh_address(pubkey: bytes, version: int = P2SH_VERSION) ->
     """
     redeem = build_p2wpkh_redeem_script(pubkey)
     return script_to_p2sh_address(redeem, version)
+
+
+# ---------------------------------------------------------------------------
+# Owner-script classification (used by conditional outputs)
+# ---------------------------------------------------------------------------
+
+def owner_script_kind(script: bytes):
+    """
+    Classify a script that can OWN a conditional output.
+
+    Returns one of ``"p2pkh" | "p2pk" | "p2sh" | "p2wpkh" | "p2wsh"``, or ``None``
+    if the script is not an owner type the node can spend. A P2PK script counts only
+    when its public key is a valid point on secp256k1 (an invalid-key P2PK output can
+    never be spent). Same rules as the node's ``_classify_owner_script``.
+    """
+    if not script:
+        return None
+    s = bytes(script)
+    n = len(s)
+    if n == 25 and s[0] == OP_DUP and s[1] == OP_HASH160 and s[2] == 0x14 \
+            and s[23] == OP_EQUALVERIFY and s[24] == OP_CHECKSIG:
+        return "p2pkh"
+    if n == 23 and s[0] == OP_HASH160 and s[1] == 0x14 and s[22] == OP_EQUAL:
+        return "p2sh"
+    if n == 22 and s[0] == OP_0 and s[1] == 0x14:
+        return "p2wpkh"
+    if n == 34 and s[0] == OP_0 and s[1] == 0x20:
+        return "p2wsh"
+    if (n == 35 and s[0] == 0x21 and s[-1] == OP_CHECKSIG) or \
+       (n == 67 and s[0] == 0x41 and s[-1] == OP_CHECKSIG):
+        from ..keys.pubkey import is_compressed
+        try:
+            is_compressed(s[1:-1])      # raises ValueError for an invalid / off-curve key
+        except ValueError:
+            return None
+        return "p2pk"
+    return None
+
+
+def build_p2pk_script(pubkey: bytes) -> bytes:
+    """
+    Build a bare P2PK script: ``<pubkey> OP_CHECKSIG`` (35 bytes for a compressed key,
+    67 bytes for an uncompressed one).
+
+    Raises:
+        ScriptError: the key is not a valid 33/65-byte secp256k1 public key.
+    """
+    from ..keys.pubkey import is_compressed
+    pubkey = bytes(pubkey)
+    try:
+        is_compressed(pubkey)
+    except ValueError as exc:
+        raise ScriptError(f"invalid public key: {exc}") from exc
+    return bytes([len(pubkey)]) + pubkey + bytes([OP_CHECKSIG])

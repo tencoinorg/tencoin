@@ -31,10 +31,11 @@ Official Python library for Tencoin – HD wallets, transactions, RPC client, an
 * **Secure Seed Generation**: PBKDF2-HMAC-SHA512 with official 2048-word English wordlist
 * **Encrypted Wallet Files (`.tcw`)**: AES-256-GCM + Argon2id, locked/unlocked state, no plaintext secrets on disk
 * **OP_RETURN Outputs**: On-chain data embedding (up to 80 bytes per output)
-* **TIMELOCK Outputs**: Conditional outputs (flag `0xC1`) that lock funds until a specific block height or Unix timestamp is reached
+* **Conditional Outputs C1–C5**: Native consensus-enforced outputs, all creatable with `TransactionBuilder` and spendable with `spend_conditional()` / `wallet.spend_conditional
 * **WIF conversion**: `hex_to_wif()` / `wif_to_hex()` for compressed and uncompressed private keys, public-key compress/decompress, and address derivation for both forms (P2PKH works with either; SegWit needs compressed). Uncompressed P2PKH outputs can be spent. Every signing / decryption function accepts a private key as bytes, hex or WIF and detects the form automatically.
 * **TMSG (Tencoin Message)**: End-to-end encrypted messages, files and folders (ECDH secp256k1 + AES-256-GCM) to one public key (v1) or many (v2), off-chain or on-chain in an `OP_RETURN` output, plus `rpc.get_public_key()` (`getpublickey`) to find a recipient's key.
-* **HASHLOCK Outputs**: Create and spend HASHLOCK outputs using a secret and the owner's signature. C3 and C4 are not supported. C3/C4 outputs are not supported.
+* **HASHLOCK Outputs**: Create and spend HASHLOCK outputs using a secret and the owner's signature (`spend_hashlock()`; every conditional type is covered by `spend_conditional()`).
+* **Complete RPC Client**: every node command (JSON-RPC 2.0, token or user/password authentication, typed errors, amounts in Tenos, verbosity 0–3), the five `create_*_output()` commands for C1–C5, and typed objects (`Condition`, `OutputState`, `ConditionalUnspent`, `MempoolAcceptResult`, …) that keep the node's own field names.
 * **TCS Secret Generator**: Generate and verify Tencoin secrets in the `TCS-...` format, including checksum validation.
 
 
@@ -107,6 +108,6 @@ print(f"  Authentic         : {'✓ YES' if is_valid else '✗ NO — library ma
 print("=" * 64)
 ```
 
-> **Release:** v0.4.2
+> **Release:** v0.4.3
 > **Developer:** `TASH999uKBUFN1AqAkDjJ8dQqWbXw6G5bh`
-> **Signature:** `H8Cs7uL3QH+6e5RssCgVzgkwhZU25z3jr1hh5XoZXjTABnHFJauqH23Qafr96E9WJwh4BRye3R4lVkZrXm8lSMA=`
+> **Signature:** `IM3hJUFGNJ3eIDeSkLn0+qAOhZWAP3aFV1mKKDjXFolVWKOpsbqnGjtUmqqB4h2R2WsZZ7Sq6yxqY+QWn8iO/WU=`

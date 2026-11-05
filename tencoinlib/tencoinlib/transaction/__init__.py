@@ -1,4 +1,8 @@
-from .core import Transaction, TxIn, TxOut, TimelockTxOut, HashlockTxOut, parse_transaction
+from .core import (
+    Transaction, TxIn, TxOut, TimelockTxOut, HashlockTxOut,
+    TimelockHashlockTxOut, HashlockExpiryTxOut, TimelockHashlockExpiryTxOut,
+    parse_transaction,
+)
 from .builder import TransactionBuilder, TransactionBuilderError
 from .signer import (
     SegWitSigner,
@@ -21,10 +25,30 @@ from .hashlock import (
     finalize_hashlock_spend,
     spend_hashlock,
 )
+from .conditional import (
+    ConditionalError,
+    InvalidConditionalUTXOError,
+    ConditionalSpendBuildError,
+    ConditionalSpendSigningError,
+    ConditionalPathError,
+    ConditionalUTXO,
+    ConditionalSpendResult,
+    normalize_conditional_utxo,
+    conditional_utxo_from_output,
+    spend_zone,
+    describe_condition,
+    describe_state,
+    check_conditional_output_policy,
+    resolve_spend_path,
+    build_conditional_spend,
+    sign_conditional_input,
+    finalize_conditional_spend,
+    spend_conditional,
+)
 from .fee import FeeCalculator
 from .address import (
     decode_address, address_to_script, is_valid_address,
-    get_address_type, AddressError
+    get_address_type, script_to_address, AddressError
 )
 from .script import (
     build_p2pkh_script,
@@ -33,6 +57,8 @@ from .script import (
     script_to_p2wsh_address,
     pubkey_to_p2pkh_address,
     pubkey_to_p2sh_p2pkh_address,
+    owner_script_kind,
+    build_p2pk_script,
     ScriptError,
 )
 
@@ -43,6 +69,9 @@ __all__ = [
     "TxOut",
     "TimelockTxOut",
     "HashlockTxOut",
+    "TimelockHashlockTxOut",
+    "HashlockExpiryTxOut",
+    "TimelockHashlockExpiryTxOut",
     "parse_transaction",
     # Builder
     "TransactionBuilder",
@@ -66,6 +95,25 @@ __all__ = [
     "sign_hashlock_input",
     "finalize_hashlock_spend",
     "spend_hashlock",
+    # Conditional outputs C1..C5
+    "ConditionalError",
+    "InvalidConditionalUTXOError",
+    "ConditionalSpendBuildError",
+    "ConditionalSpendSigningError",
+    "ConditionalPathError",
+    "ConditionalUTXO",
+    "ConditionalSpendResult",
+    "normalize_conditional_utxo",
+    "conditional_utxo_from_output",
+    "spend_zone",
+    "describe_condition",
+    "describe_state",
+    "check_conditional_output_policy",
+    "resolve_spend_path",
+    "build_conditional_spend",
+    "sign_conditional_input",
+    "finalize_conditional_spend",
+    "spend_conditional",
     # Fee
     "FeeCalculator",
     # Address
@@ -73,6 +121,7 @@ __all__ = [
     "address_to_script",
     "is_valid_address",
     "get_address_type",
+    "script_to_address",
     "AddressError",
     # Script
     "build_p2pkh_script",
@@ -81,5 +130,7 @@ __all__ = [
     "script_to_p2wsh_address",
     "pubkey_to_p2pkh_address",
     "pubkey_to_p2sh_p2pkh_address",
+    "owner_script_kind",
+    "build_p2pk_script",
     "ScriptError",
 ]
