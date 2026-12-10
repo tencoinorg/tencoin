@@ -112,4 +112,4 @@ print("=" * 64)
 
 > **Release:** v0.5.0
 > **Developer:** `TASH999uKBUFN1AqAkDjJ8dQqWbXw6G5bh`
-> **Signature:** `IAVDNgDGMXND91UUvj8HkeCvK9egXa/BxIa47igo1RyZVwW7VrkIIBMYb//XUDC3ODlQDioiofoZCnSG/N8zk5Q=`
+> **Signature:** `IEuLnrCt9lgQp3d80iEexaVS/+pAHPjwaYbLsm4J2fuJIY6kmNpLnsP1KMbjX6cnYZVDmdGuctrtPvX7BJJOuns=`
