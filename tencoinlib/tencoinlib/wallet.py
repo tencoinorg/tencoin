@@ -1573,6 +1573,47 @@ class Wallet:
         return decrypt_transaction(source, self._candidate_keys(account, change, index), rpc=rpc)
 
     # ------------------------------------------------------------------
+    # PSTT (Partially Signed Tencoin Transaction)
+    # ------------------------------------------------------------------
+
+    def sign_pstt(
+        self,
+        pstt,
+        *,
+        account: int = 0,
+        change: int = 0,
+        index: int = 0,
+        finalize: bool = False,
+        **kwargs,
+    ):
+        """
+        Add this wallet's signatures to a PSTT (UNLOCKED required).
+
+        Uses the same candidate keys as the other wallet helpers (canonical key plus the
+        BIP-84 / BIP-44 keys at account/change/index) and, for seed wallets, the PSTT's
+        BIP-32 derivation fields. Only inputs whose scripts contain one of those keys are
+        signed. Returns a ``SignResult``; with ``finalize=True`` complete inputs are finalized.
+
+        ``pstt`` may be a PSTT object, Base64, hex or raw bytes.
+        """
+        from .pstt import PSTT, sign
+
+        self._require_unlocked("sign_pstt")
+        if self.is_watch_only:
+            raise WalletError("Cannot sign with a watch-only wallet")
+        if not isinstance(pstt, PSTT):
+            pstt = PSTT.parse(pstt)
+        result = sign(pstt, self._candidate_keys(account, change, index), **kwargs)
+        if self._seed:
+            from .keys.bip32 import ExtendedPrivateKey
+            hd = pstt.sign_hd(ExtendedPrivateKey.from_seed(self._seed), **kwargs)
+            result.signatures_added += hd.signatures_added
+            result.signed_inputs = sorted(set(result.signed_inputs) | set(hd.signed_inputs))
+        if finalize:
+            pstt.finalize()
+        return result
+
+    # ------------------------------------------------------------------
     # Internal constructor helper
     # ------------------------------------------------------------------
 

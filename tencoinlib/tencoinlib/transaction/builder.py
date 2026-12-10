@@ -1132,6 +1132,23 @@ class TransactionBuilder:
         tx, fee = self.build()
         return tx.serialize().hex(), fee
 
+    def build_pstt(self, *, version: int = 0, prev_txs: Optional[Dict[str, Any]] = None):
+        """
+        Build the transaction and return it as an unsigned PSTT (Partially Signed Tencoin
+        Transaction) that other key holders can sign step by step.
+
+        Every input gets its ``witness_utxo`` (value + scriptPubKey known to the builder);
+        pass ``prev_txs={txid: Transaction | hex}`` to also attach the full previous
+        transactions (``non_witness_utxo``), which legacy P2PKH / P2SH inputs should have.
+
+        Args:
+            version: PSTT version, 0 (BIP-174) or 2 (BIP-370).
+        """
+        from ..pstt import PSTT
+        tx, _ = self.build()
+        utxos = [TxOut(inp["value"], inp["script_pubkey"]) for inp in self.inputs]
+        return PSTT.from_transaction(tx, version=version, utxos=utxos, prev_txs=prev_txs)
+
     # ------------------------------------------------------------------
     # Summary
     # ------------------------------------------------------------------

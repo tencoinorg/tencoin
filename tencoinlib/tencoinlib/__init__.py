@@ -53,6 +53,10 @@ from .keys.pubkey import (
     private_key_to_public_key, public_key_to_address,
 )
 from . import tmsg
+from .pstt import (
+    PSTT, PSTTInput, PSTTOutput, PSTTError, PSTTFormatError, PSTTRoleError, PSTTCombineError,
+    PSTTSigningError, PSTTFinalizeError, PSTTExtractError,
+)
 from .tmsg import (
     TMSGError, TMSGKeyError, TMSGFormatError, TMSGDecryptionError, TMSGSizeError,
     TMSGTransaction, build_tmsg_transaction,
@@ -121,7 +125,7 @@ from .secret import (
 )
 
 # Version
-__version__ = "0.4.3"
+__version__ = "0.5.0"
 
 __all__ = [
     # Constants
@@ -288,6 +292,18 @@ __all__ = [
     "soft_warnings",
     "SecretError",
     "SecretFormatError",
+
+    # PSTT (BIP-174 / BIP-370 for Tencoin)
+    "PSTT",
+    "PSTTInput",
+    "PSTTOutput",
+    "PSTTError",
+    "PSTTFormatError",
+    "PSTTRoleError",
+    "PSTTCombineError",
+    "PSTTSigningError",
+    "PSTTFinalizeError",
+    "PSTTExtractError",
 
     # Version
     "__version__",

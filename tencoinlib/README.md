@@ -23,6 +23,8 @@ Official Python library for Tencoin – HD wallets, transactions, RPC client, an
 * **Custom Scripts**: Support for multisig and custom redeem/witness scripts
 * **Transaction Signing**: Automatic detection and signing for SegWit (BIP-143) and Legacy (P2PKH/P2SH) inputs
 * **Multisig Signing**: Create and sign P2SH multisignature transactions with configurable M-of-N signing policies
+* **PSTT (Partially Signed Tencoin Transactions)**: BIP-174 / BIP-370 for Tencoin — build once, sign step by step on several machines, combine, finalize, extract. Binary / Base64 / `.pstt` file, P2SH, P2WSH, multisig and conditional outputs C1–C5.
+* **Deterministic low-S signatures**: RFC 6979 + low-S via libsecp256k1, accepted by Bitcoin-Core-style relay policy.
 * **Message Signing**: Bitcoin Core–compatible message signing and verification with public key recovery
 * **Library Integrity Verification**: Cryptographic proof that the installed library is authentic and unmodified
 * **Seed Phrases**: 12–24 word English mnemonics (full BIP-39 compliance)
@@ -108,6 +110,6 @@ print(f"  Authentic         : {'✓ YES' if is_valid else '✗ NO — library ma
 print("=" * 64)
 ```
 
-> **Release:** v0.4.3
+> **Release:** v0.5.0
 > **Developer:** `TASH999uKBUFN1AqAkDjJ8dQqWbXw6G5bh`
-> **Signature:** `IM3hJUFGNJ3eIDeSkLn0+qAOhZWAP3aFV1mKKDjXFolVWKOpsbqnGjtUmqqB4h2R2WsZZ7Sq6yxqY+QWn8iO/WU=`
+> **Signature:** `IAVDNgDGMXND91UUvj8HkeCvK9egXa/BxIa47igo1RyZVwW7VrkIIBMYb//XUDC3ODlQDioiofoZCnSG/N8zk5Q=`

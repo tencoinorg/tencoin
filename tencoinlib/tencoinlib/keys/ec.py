@@ -1,7 +1,16 @@
 import hashlib
 from typing import Optional, Tuple
 
-# Try to import ecdsa library
+# coincurve (libsecp256k1) is the primary backend: constant-time, RFC 6979
+# deterministic nonces and low-S normalisation built in.
+try:
+    import coincurve as _coincurve
+    COINCURVE_AVAILABLE = True
+except ImportError:  # pragma: no cover - coincurve is a declared dependency
+    _coincurve = None
+    COINCURVE_AVAILABLE = False
+
+# python-ecdsa is kept only as a fallback backend (and for lax verification).
 try:
     from ecdsa import SigningKey, VerifyingKey, SECP256k1
     from ecdsa.util import sigencode_der, sigdecode_der
@@ -109,31 +118,69 @@ def scalar_mult(k: int, point: Tuple[int, int]) -> Optional[Tuple[int, int]]:
     return result
 
 
+def _check_privkey(privkey: bytes) -> None:
+    if not isinstance(privkey, (bytes, bytearray)) or len(privkey) != 32:
+        raise ValueError("private key must be exactly 32 bytes")
+    if not 1 <= bytes_to_int(bytes(privkey)) < N:
+        raise ValueError("private key out of range")
+
+
 def privkey_to_pubkey(privkey: bytes, compressed: bool = True) -> bytes:
-    """Convert private key to public key using ecdsa if available."""
+    """Convert a private key to a SEC1 public key (coincurve, ecdsa fallback)."""
+    _check_privkey(privkey)
+
+    if COINCURVE_AVAILABLE:
+        return _coincurve.PrivateKey(bytes(privkey)).public_key.format(compressed=compressed)
+
     if not ECDSA_AVAILABLE:
-        raise ImportError("ecdsa library is required. Install with: pip install ecdsa")
+        raise ImportError("coincurve or ecdsa is required. Install with: pip install coincurve")
 
-    sk = SigningKey.from_string(privkey, curve=SECP256k1)
+    sk = SigningKey.from_string(bytes(privkey), curve=SECP256k1)
     vk = sk.get_verifying_key()
-
     if compressed:
-        # Get compressed format
         point = vk.pubkey.point
         prefix = b"\x02" if point.y() % 2 == 0 else b"\x03"
         return prefix + int_to_bytes(point.x())
-    else:
-        return b"\x04" + vk.to_string()
+    return b"\x04" + vk.to_string()
+
+
+def normalize_low_s(der_sig: bytes) -> bytes:
+    """Return ``der_sig`` with ``s`` replaced by ``N - s`` when ``s > N/2`` (BIP-62 / BIP-146)."""
+    r, s = sigdecode_der(der_sig, N)
+    if s > N // 2:
+        s = N - s
+    return sigencode_der(r, s, N)
+
+
+def is_low_s(der_sig: bytes) -> bool:
+    """True if the DER signature has ``s <= N/2``."""
+    _, s = sigdecode_der(der_sig, N)
+    return s <= N // 2
 
 
 def sign(privkey: bytes, msg_hash: bytes) -> bytes:
-    """Sign message hash with private key."""
-    if not ECDSA_AVAILABLE:
-        raise ImportError("ecdsa library is required. Install with: pip install ecdsa")
+    """
+    Sign a 32-byte message hash and return a DER signature.
 
-    sk = SigningKey.from_string(privkey, curve=SECP256k1)
-    sig = sk.sign_digest(msg_hash, sigencode=sigencode_der)
-    return sig
+    The signature is deterministic (RFC 6979 nonce) and always low-S, so it
+    satisfies the standardness rules of Bitcoin-Core-derived nodes. coincurve /
+    libsecp256k1 is used (constant-time); python-ecdsa is only a fallback and
+    produces the identical signature (RFC 6979 + explicit low-S normalisation).
+    """
+    _check_privkey(privkey)
+    if not isinstance(msg_hash, (bytes, bytearray)) or len(msg_hash) != 32:
+        raise ValueError("msg_hash must be exactly 32 bytes")
+    msg_hash = bytes(msg_hash)
+
+    if COINCURVE_AVAILABLE:
+        return _coincurve.PrivateKey(bytes(privkey)).sign(msg_hash, hasher=None)
+
+    if not ECDSA_AVAILABLE:
+        raise ImportError("coincurve or ecdsa is required. Install with: pip install coincurve")
+
+    sk = SigningKey.from_string(bytes(privkey), curve=SECP256k1)
+    sig = sk.sign_digest_deterministic(msg_hash, hashfunc=hashlib.sha256, sigencode=sigencode_der)
+    return normalize_low_s(sig)
 
 
 def verify(pubkey: bytes, msg_hash: bytes, sig: bytes) -> bool:

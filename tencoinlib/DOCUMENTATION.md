@@ -25,11 +25,12 @@ Complete and comprehensive documentation for the Tencoinlib Python library.
     - [FULL CONDITIONAL (C5) Outputs](#full-conditional-c5-outputs)
     - [Conditional Outputs over RPC](#conditional-outputs-over-rpc) — formatted answers for `listunspent`, `gettransaction`, `testmempoolaccept` and more
 16. [TMSG (Tencoin Message)](#tmsg-tencoin-message) — encrypted messages, files and folders, off-chain and on-chain
-17. [Complete Examples](#complete-examples)
-18. [API Reference](#api-reference)
-19. [Error Handling](#error-handling)
-20. [Constants and Configuration](#constants-and-configuration)
-21. [Best Practices](#best-practices)
+17. [PSTT — Partially Signed Tencoin Transactions](#pstt--partially-signed-tencoin-transactions) — BIP-174 / BIP-370 multi-party signing
+18. [Complete Examples](#complete-examples)
+19. [API Reference](#api-reference)
+20. [Error Handling](#error-handling)
+21. [Constants and Configuration](#constants-and-configuration)
+22. [Best Practices](#best-practices)
 
 ---
 
@@ -876,6 +877,8 @@ for i, txout in enumerate(tx.vout):
 ---
 
 ## Transaction Signing
+
+> **Signature rules (v0.5.0):** every transaction signature is RFC 6979 deterministic and low-S (coincurve / libsecp256k1; `python-ecdsa` is only a fallback that yields the identical bytes). Signing the same transaction twice gives the same bytes.
 
 The library provides comprehensive transaction signing support for all address types:
 - **SegWit v0 (P2WPKH)**: Native SegWit addresses (`tc1q...`)
@@ -4234,6 +4237,112 @@ An output counts as a TMSG when its script is `OP_RETURN <one push>` and the dat
 ### TMSG and the OP_RETURN limit
 
 `TransactionBuilder.op_return()` now accepts up to **1024** bytes (it was 80) and encodes large payloads with `OP_PUSHDATA2`, exactly as the node expects. Use `add_tmsg_output(address, payload, amount=1)` to add the first two outputs of a TMSG transaction by hand.
+
+---
+
+## PSTT — Partially Signed Tencoin Transactions
+
+PSTT is the Tencoin version of **BIP-174 (PSBT v0)** and **BIP-370 (PSBT v2)**. One party builds a
+transaction, any number of key holders add their signatures step by step (on different machines, in
+any order), and a final party combines, finalizes and broadcasts it. The wire format is
+field-for-field identical to PSBT; only the magic differs (`pstt` + `0xff`, Base64 prefix `cHN0dP8`)
+so a PSTT is never mistaken for a Bitcoin PSBT. A PSTT can carry **conditional outputs C1–C5**
+(which a Bitcoin parser rejects) as outputs and as inputs.
+
+### Formats
+
+| Format | Use | API |
+|--------|-----|-----|
+| Binary | canonical form | `to_bytes()` / `PSTT.from_bytes()` |
+| Base64 | text transfer, copy/paste, QR | `to_base64()` / `PSTT.from_base64()` |
+| Hex | debugging | `to_hex()` / `PSTT.from_hex()` |
+| `.pstt` file | file exchange | `save(path, fmt="binary"\|"base64"\|"hex")` / `PSTT.load(path)` |
+| QR frames | animated QR codes | `to_qr_chunks(max_chars)` / `PSTT.from_qr_chunks(frames)` |
+
+`PSTT.parse(data)` and `PSTT.load(path)` auto-detect binary, Base64 and hex. Bitcoin PSBT magic is
+refused unless you pass `allow_psbt_magic=True`.
+
+### Roles
+
+| Role | API |
+|------|-----|
+| Creator | `PSTT.create(...)`, `PSTT.from_transaction(tx, ...)`, `TransactionBuilder.build_pstt(version=0\|2, prev_txs=...)` |
+| Constructor (v2) | `add_input()`, `add_output()` — honours the `TX_MODIFIABLE` flags |
+| Updater | `update_input(i, utxo=, prev_tx=, redeem_script=, witness_script=, sighash_type=, preimage=, spend_path=)`, `add_bip32_derivation()`, `add_xpub()`, `update_from_rpc(rpc)` |
+| Signer | `sign(keys)`, `sign_hd(xprv)`, `Wallet.sign_pstt(pstt)` |
+| Combiner | `a.combine(b, c)`, `PSTT.combine_all([...])`, `PSTT.join([...])` |
+| Finalizer | `finalize()` (all inputs) / `finalize(index)` |
+| Extractor | `extract()` → `Transaction`, `extract_hex()` |
+| Inspect | `analyze()` (next role, missing items, fee, vsize), `to_dict()` (decode), `verify_signatures()`, `fee()` |
+| Convert | `to_v0()`, `to_v2()`, `convert(version)` |
+
+### Supported scripts
+
+P2PKH, P2PK, P2WPKH, P2SH (multisig, P2PKH, P2PK, P2SH-P2WPKH, nested P2SH-P2WSH) and P2WSH
+(multisig, P2PKH, P2PK) — as plain outputs and as owners of C1–C5 outputs. All sighash types
+(`ALL`, `NONE`, `SINGLE`, each with `ANYONECANPAY`) are implemented; the default is `SIGHASH_ALL`.
+Other scripts can be carried in a PSTT but not signed or finalized by the library
+(`UnsupportedScriptError`).
+
+### Example: 2-of-3 P2WSH multisig, three machines
+
+```python
+from tencoinlib import PSTT, TransactionBuilder
+from tencoinlib.transaction import build_multisig_script
+
+# --- coordinator --------------------------------------------------------
+ws = build_multisig_script(2, [pub1, pub2, pub3])           # witness script
+b = TransactionBuilder()
+b.add_input(txid, 0, value, script_pubkey)                  # P2WSH output of ws
+b.add_output("tc1q...", 100_000)
+b.set_change_address("tc1q...")
+pstt = b.build_pstt(version=2)
+pstt.update_input(0, witness_script=ws)
+pstt.save("payment")                                        # payment.pstt (binary)
+
+# --- signer A (any machine) --------------------------------------------
+a = PSTT.load("payment.pstt")
+a.sign([key1])
+a.save("payment_a.pstt", "base64")
+
+# --- signer B -----------------------------------------------------------
+c = PSTT.load("payment.pstt")
+c.sign([key3])
+print(c.to_base64())                                        # paste / QR it
+
+# --- anyone: combine, finalize, broadcast -------------------------------
+final = PSTT.combine_all([PSTT.load("payment_a.pstt"), PSTT.from_base64(text_from_b)])
+assert final.finalize()
+rpc.send_raw_transaction(final.extract_hex())
+```
+
+### Conditional outputs (C1–C5)
+
+A spent conditional output is stored as `witness_utxo` (the extended output encoding, flag byte
+included), so every signer sees the conditions. The HASHLOCK preimage travels in the standard
+`PSBT_IN_SHA256` field (key = `secret_hash`). For C4/C5 the path is **redeem** when the preimage is
+present and **refund** otherwise (what the node does); set it explicitly with
+`update_input(i, spend_path="redeem"|"refund")` (Tencoin proprietary field `tencoin`/`0x01`). For a
+refund put the refund owner's `redeem_script` / `witness_script` in the input. A conditional output
+*created* by a v2 PSTT is carried in the proprietary output field `tencoin`/`0x01`
+(v0 holds it natively in the unsigned transaction).
+
+```python
+pstt.update_input(0, preimage=secret_bytes)     # redeem / C2 / C3
+pstt.sign([owner_key]); pstt.finalize()
+```
+
+A secret is never printed by `to_dict()`; only its hash is shown.
+
+### Security notes
+
+* A legacy (non-SegWit) signature does not commit to the input amount. Attach the full previous
+  transaction (`prev_txs=` / `update_from_rpc(rpc)`) and call
+  `sign(..., require_non_witness_utxo=True)` if you sign unattended; `analyze()` warns about it.
+* `sign()` only signs with keys whose public key (or HASH160) appears in the input's script.
+* The finalizer verifies every partial signature and normalizes high-S signatures to low-S.
+* Closed time windows of C1/C3/C4/C5 are not checked inside a PSTT (the chain position is unknown
+  to the file); use `spend_zone()` before broadcasting.
 
 ---
 
