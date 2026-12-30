@@ -1,0 +1,71 @@
+{
+  "barriers": 65,
+  "block_processing_seconds": 2.6051927999999998,
+  "blocks_fetched": 18390,
+  "blocks_per_second": 6520.020451378996,
+  "bulk_mode": true,
+  "elapsed_seconds": 2.8205432999999998,
+  "end_height": 18390,
+  "finished_unix": 1798387636,
+  "fsync_calls": 248,
+  "fsync_seconds": 0.4396121,
+  "fsync_share_of_processing_percent": 16.87445551054801,
+  "note": "no separate header-sync phase exists in this protocol; block_processing = parse + validate + store, waiting_for_peer = the rest",
+  "result": "complete",
+  "stages_nested_see_names": {
+    "after_new_tip (node indexes, mempool)": {
+      "calls": 18390,
+      "microseconds_per_call": 4.449706362153345,
+      "seconds": 0.0818301
+    },
+    "connect_block (includes the three below)": {
+      "calls": 257,
+      "microseconds_per_call": 3340.691439688716,
+      "seconds": 0.8585577
+    },
+    "ecdsa_verify (per signature)": {
+      "calls": 72437,
+      "microseconds_per_call": 98.20663749188951,
+      "seconds": 7.1137942
+    },
+    "parse_wire_block": {
+      "calls": 18390,
+      "microseconds_per_call": 1.2841272430668842,
+      "seconds": 0.0236151
+    },
+    "signature_batch_wall_time (the calling thread, all checks of a batch)": {
+      "calls": 252,
+      "microseconds_per_call": 3993.994047619048,
+      "seconds": 1.0064865
+    },
+    "state_apply (utxo set)": {
+      "calls": 18390,
+      "microseconds_per_call": 8.790951604132681,
+      "seconds": 0.1616656
+    },
+    "structure_pow_merkle": {
+      "calls": 18390,
+      "microseconds_per_call": 2.5105383360522024,
+      "seconds": 0.0461688
+    },
+    "undo_and_journal": {
+      "calls": 18390,
+      "microseconds_per_call": 8.211538879825993,
+      "seconds": 0.1510102
+    },
+    "validate_block (includes ecdsa_verify)": {
+      "calls": 18390,
+      "microseconds_per_call": 19.042071778140294,
+      "seconds": 0.3501837
+    },
+    "write_block": {
+      "calls": 18390,
+      "microseconds_per_call": 6.731098423056009,
+      "seconds": 0.1237849
+    }
+  },
+  "start_height": 0,
+  "target_height": 18390,
+  "waiting_for_peer_seconds": 0.2153505,
+  "what": "block-sync benchmark between two nodes: a new node syncs from height 0 from a fully synced node"
+}

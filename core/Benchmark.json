@@ -1,0 +1,124 @@
+{
+  "all_runs_reached_the_same_chain": true,
+  "arch": "x86_64",
+  "blocks_loaded": 18391,
+  "bottleneck_hints": [
+    "fastest: -par=0 (12 threads) with 2.10s",
+    "in the fastest run the signature batches took 0.77s of wall time out of 2.10s; the rest is validation without signatures, storage and indexing (see the stages)"
+  ],
+  "caution": "numbers describe THIS disk and THIS machine; process CPU time is read from the operating system around each run; ecdsa seconds are summed over all threads",
+  "logical_cores": 12,
+  "os": "windows",
+  "read_and_parse_seconds": 0.0650938,
+  "results": [
+    {
+      "average_cores_busy": 4.640351136870288,
+      "barriers": 80,
+      "batch_size": 64,
+      "blocks_added": 18390,
+      "blocks_not_added": 1,
+      "blocks_per_second": 8738.887450437784,
+      "blocks_submitted": 18391,
+      "cpu_usage_percent_of_one_core": 464.03511368702885,
+      "ecdsa_cpu_seconds_summed_over_threads": 7.874841,
+      "ecdsa_microseconds_per_signature": 108.71296436903792,
+      "ecdsa_signatures": 72437,
+      "final_height": 18390,
+      "final_tip_hash": "000000001b5c6ae00d920e52edb5835ab7f257f6ff3b0f4b872164459af7bc2d",
+      "final_utxo_digest": "b602f710b1cd9b00ff796ebba70167d244ae6ceed0ff9cb54c3cc5ecd72e2494",
+      "fsync_calls": 306,
+      "fsync_seconds": 0.4667904,
+      "par_requested": 0,
+      "process_cpu_seconds": 9.765625,
+      "seconds_per_1000_blocks": [
+        0.044294,
+        0.0566779,
+        0.0312578,
+        0.049486,
+        0.0584431,
+        0.0380165,
+        0.0652637,
+        0.0395623,
+        0.0546319,
+        0.0396033,
+        0.0998052,
+        0.1012705,
+        0.1017579,
+        0.1940389,
+        0.2450515,
+        0.3111193,
+        0.185114,
+        0.1966718
+      ],
+      "signature_batches_wall_seconds": 0.7744306,
+      "stages_nested_see_names": {
+        "after_new_tip (node indexes, mempool)": {
+          "calls": 18390,
+          "microseconds_per_call": 3.3090592713431213,
+          "seconds": 0.0608536
+        },
+        "connect_block (includes the three below)": {
+          "calls": 288,
+          "microseconds_per_call": 2917.407291666667,
+          "seconds": 0.8402133
+        },
+        "ecdsa_verify (per signature)": {
+          "calls": 72437,
+          "microseconds_per_call": 108.71296436903792,
+          "seconds": 7.874841
+        },
+        "parse_wire_block": {
+          "calls": 18391,
+          "microseconds_per_call": 0.7970257191017346,
+          "seconds": 0.0146581
+        },
+        "signature_batch_wall_time (the calling thread, all checks of a batch)": {
+          "calls": 288,
+          "microseconds_per_call": 2688.995138888889,
+          "seconds": 0.7744306
+        },
+        "state_apply (utxo set)": {
+          "calls": 18390,
+          "microseconds_per_call": 6.257640021750952,
+          "seconds": 0.115078
+        },
+        "structure_pow_merkle": {
+          "calls": 18390,
+          "microseconds_per_call": 1.8076073953235454,
+          "seconds": 0.0332419
+        },
+        "undo_and_journal": {
+          "calls": 18390,
+          "microseconds_per_call": 6.538727569331158,
+          "seconds": 0.1202472
+        },
+        "validate_block (includes ecdsa_verify)": {
+          "calls": 18390,
+          "microseconds_per_call": 11.110358890701468,
+          "seconds": 0.2043195
+        },
+        "write_block": {
+          "calls": 18390,
+          "microseconds_per_call": 5.78932028276237,
+          "seconds": 0.1064656
+        }
+      },
+      "threads_used": 12,
+      "total_seconds": 2.1045013
+    }
+  ],
+  "source": "<blocks directory>",
+  "summary": [
+    {
+      "average_cores_busy": 4.640351136870288,
+      "ecdsa_cpu_seconds": 7.874841,
+      "par": 0,
+      "process_cpu_seconds": 9.765625,
+      "same_chain_as_first": true,
+      "speedup_vs_one_thread": 0.0,
+      "threads": 12,
+      "total_seconds": 2.1045013
+    }
+  ],
+  "what": "block-processing benchmark of the Rust node, bulk mode, one run per -par value (no network)"
+}

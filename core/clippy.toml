@@ -1,0 +1,2 @@
+u128/big integers").
+arithmetic-side-effects-allowed = ["num_bigint::BigUint"]

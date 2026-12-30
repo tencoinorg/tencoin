@@ -1,0 +1,3342 @@
+{
+ "checksums": [
+  {
+   "checksum": "7h0w2xvg",
+   "text": ""
+  },
+  {
+   "checksum": "89f8spxm",
+   "text": "raw(deadbeef)"
+  },
+  {
+   "checksum": "gn28ywm7",
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+  },
+  {
+   "checksum": "vlz6ztea",
+   "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)"
+  },
+  {
+   "checksum": "ywg0ausw",
+   "text": "a"
+  },
+  {
+   "checksum": "y064n3a6",
+   "text": "ab"
+  },
+  {
+   "checksum": "a9q0wgyq",
+   "text": "abc"
+  },
+  {
+   "checksum": "hu5crsw6",
+   "text": "abcd"
+  },
+  {
+   "checksum": null,
+   "text": "pk(\n)"
+  },
+  {
+   "checksum": null,
+   "text": "é"
+  },
+  {
+   "checksum": "sgkxs9lm",
+   "text": "#"
+  }
+ ],
+ "parse": [
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "0279BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "  pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)\n",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "pk( 0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798 )",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+   "validate": {
+    "address": "PK(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+   "validate": {
+    "address": "pk (0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#gn28ywm7",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#qqqqqqqq",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#abc",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8ac",
+   "text": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8ac",
+   "text": "0479BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8ac",
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8ac",
+   "text": "  pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)\n",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8ac",
+   "text": "pk( 0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8 )",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+   "validate": {
+    "address": "PK(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+   "validate": {
+    "address": "pk (0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8ac",
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)#fsjyjr2x",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)#qqqqqqqq",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)#abc",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+   },
+   "script": "2102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac",
+   "text": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+   "validate": {
+    "address": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+   },
+   "script": "2102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac",
+   "text": "02C6047F9441ED7D6D3045406E95C07CD85C778E4B8CEF3CA7ABAC09B95C709EE5",
+   "validate": {
+    "address": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+   },
+   "script": "2102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac",
+   "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+   "validate": {
+    "address": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+   },
+   "script": "2102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac",
+   "text": "  pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)\n",
+   "validate": {
+    "address": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+   },
+   "script": "2102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac",
+   "text": "pk( 02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5 )",
+   "validate": {
+    "address": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+   "validate": {
+    "address": "PK(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+   "validate": {
+    "address": "pk (02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+   },
+   "script": "2102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac",
+   "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#3dt5nkzl",
+   "validate": {
+    "address": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#qqqqqqqq",
+   "validate": {
+    "address": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#abc",
+   "validate": {
+    "address": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a"
+   },
+   "script": "4104c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52aac",
+   "text": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+   "validate": {
+    "address": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a"
+   },
+   "script": "4104c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52aac",
+   "text": "04C6047F9441ED7D6D3045406E95C07CD85C778E4B8CEF3CA7ABAC09B95C709EE51AE168FEA63DC339A3C58419466CEAEEF7F632653266D0E1236431A950CFE52A",
+   "validate": {
+    "address": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a"
+   },
+   "script": "4104c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52aac",
+   "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+   "validate": {
+    "address": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a"
+   },
+   "script": "4104c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52aac",
+   "text": "  pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)\n",
+   "validate": {
+    "address": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a"
+   },
+   "script": "4104c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52aac",
+   "text": "pk( 04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a )",
+   "validate": {
+    "address": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+   "validate": {
+    "address": "PK(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+   "validate": {
+    "address": "pk (04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a"
+   },
+   "script": "4104c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52aac",
+   "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)#nczvn7s7",
+   "validate": {
+    "address": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)#qqqqqqqq",
+   "validate": {
+    "address": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)#abc",
+   "validate": {
+    "address": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+   },
+   "script": "2102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9ac",
+   "text": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+   "validate": {
+    "address": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+   },
+   "script": "2102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9ac",
+   "text": "02F9308A019258C31049344F85F89D5229B531C845836F99B08601F113BCE036F9",
+   "validate": {
+    "address": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+   },
+   "script": "2102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9ac",
+   "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+   "validate": {
+    "address": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+   },
+   "script": "2102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9ac",
+   "text": "  pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)\n",
+   "validate": {
+    "address": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+   },
+   "script": "2102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9ac",
+   "text": "pk( 02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9 )",
+   "validate": {
+    "address": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+   "validate": {
+    "address": "PK(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+   "validate": {
+    "address": "pk (02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)"
+   },
+   "parse_p2pk_input": {
+    "hex": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+   },
+   "script": "2102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9ac",
+   "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)#4xrxunvh",
+   "validate": {
+    "address": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)#qqqqqqqq",
+   "validate": {
+    "address": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)#abc",
+   "validate": {
+    "address": "pk(02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672"
+   },
+   "script": "4104f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672ac",
+   "text": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672",
+   "validate": {
+    "address": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672"
+   },
+   "script": "4104f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672ac",
+   "text": "04F9308A019258C31049344F85F89D5229B531C845836F99B08601F113BCE036F9388F7B0F632DE8140FE337E62A37F3566500A99934C2231B6CB9FD7584B8E672",
+   "validate": {
+    "address": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672"
+   },
+   "script": "4104f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672ac",
+   "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+   "validate": {
+    "address": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672"
+   },
+   "script": "4104f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672ac",
+   "text": "  pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)\n",
+   "validate": {
+    "address": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672"
+   },
+   "script": "4104f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672ac",
+   "text": "pk( 04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672 )",
+   "validate": {
+    "address": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+   "validate": {
+    "address": "PK(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+   "validate": {
+    "address": "pk (04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672"
+   },
+   "script": "4104f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672ac",
+   "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)#f4t58hr0",
+   "validate": {
+    "address": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)#qqqqqqqq",
+   "validate": {
+    "address": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)#abc",
+   "validate": {
+    "address": "pk(04f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63"
+   },
+   "script": "210300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63ac",
+   "text": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+   "validate": {
+    "address": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63"
+   },
+   "script": "210300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63ac",
+   "text": "0300000000000000000000003B78CE563F89A0ED9414F5AA28AD0D96D6795F9C63",
+   "validate": {
+    "address": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63"
+   },
+   "script": "210300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63ac",
+   "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+   "validate": {
+    "address": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63"
+   },
+   "script": "210300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63ac",
+   "text": "  pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)\n",
+   "validate": {
+    "address": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63"
+   },
+   "script": "210300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63ac",
+   "text": "pk( 0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63 )",
+   "validate": {
+    "address": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+   "validate": {
+    "address": "PK(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+   "validate": {
+    "address": "pk (0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63"
+   },
+   "script": "210300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63ac",
+   "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)#rjgz7w39",
+   "validate": {
+    "address": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)#qqqqqqqq",
+   "validate": {
+    "address": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)#abc",
+   "validate": {
+    "address": "pk(0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3"
+   },
+   "script": "410400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3ac",
+   "text": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3",
+   "validate": {
+    "address": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3"
+   },
+   "script": "410400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3ac",
+   "text": "0400000000000000000000003B78CE563F89A0ED9414F5AA28AD0D96D6795F9C633F3979BF72AE8202983DC989AEC7F2FF2ED91BDD69CE02FC0700CA100E59DDF3",
+   "validate": {
+    "address": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3"
+   },
+   "script": "410400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3ac",
+   "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+   "validate": {
+    "address": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3"
+   },
+   "script": "410400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3ac",
+   "text": "  pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)\n",
+   "validate": {
+    "address": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3"
+   },
+   "script": "410400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3ac",
+   "text": "pk( 0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3 )",
+   "validate": {
+    "address": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+   "validate": {
+    "address": "PK(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+   "validate": {
+    "address": "pk (0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3"
+   },
+   "script": "410400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3ac",
+   "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)#sqz6lup7",
+   "validate": {
+    "address": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)#qqqqqqqq",
+   "validate": {
+    "address": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)#abc",
+   "validate": {
+    "address": "pk(0400000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c633f3979bf72ae8202983dc989aec7f2ff2ed91bdd69ce02fc0700ca100e59ddf3)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "validate": {
+    "address": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "0379BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798",
+   "validate": {
+    "address": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+   "validate": {
+    "address": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "  pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)\n",
+   "validate": {
+    "address": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "pk( 0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798 )",
+   "validate": {
+    "address": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+   "validate": {
+    "address": "PK(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+   "validate": {
+    "address": "pk (0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "script": "210379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#67mqx40m",
+   "validate": {
+    "address": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "iscompressed": true,
+    "isvalid": true,
+    "pubkey": "0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#qqqqqqqq",
+   "validate": {
+    "address": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#abc",
+   "validate": {
+    "address": "pk(0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777ac",
+   "text": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777ac",
+   "text": "0479BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798B7C52588D95C3B9AA25B0403F1EEF75702E84BB7597AABE663B82F6F04EF2777",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777ac",
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777ac",
+   "text": "  pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)\n",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777ac",
+   "text": "pk( 0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777 )",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+   "validate": {
+    "address": "PK(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+   "validate": {
+    "address": "pk (0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)"
+   },
+   "parse_p2pk_input": {
+    "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777"
+   },
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777ac",
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)#3qxkpack",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)#qqqqqqqq",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)#abc",
+   "validate": {
+    "address": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
+   },
+   "script": "4104678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5fac",
+   "text": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f",
+   "validate": {
+    "address": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
+   },
+   "script": "4104678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5fac",
+   "text": "04678AFDB0FE5548271967F1A67130B7105CD6A828E03909A67962E0EA1F61DEB649F6BC3F4CEF38C4F35504E51EC112DE5C384DF7BA0B8D578A4C702B6BF11D5F",
+   "validate": {
+    "address": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
+   },
+   "script": "4104678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5fac",
+   "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+   "validate": {
+    "address": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
+   },
+   "script": "4104678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5fac",
+   "text": "  pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)\n",
+   "validate": {
+    "address": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
+   },
+   "script": "4104678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5fac",
+   "text": "pk( 04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f )",
+   "validate": {
+    "address": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "PK(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+   "validate": {
+    "address": "PK(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk (04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+   "validate": {
+    "address": "pk (04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
+   },
+   "script": "4104678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5fac",
+   "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)#vlz6ztea",
+   "validate": {
+    "address": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)#qqqqqqqq",
+   "validate": {
+    "address": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)#qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)#abc",
+   "validate": {
+    "address": "pk(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)#abc",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Enter an address, or a public key as pk(<public_key_hex>) or <public_key_hex>.",
+   "normalize_destination": {
+    "text": ""
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Enter a public key as  pk(<public_key_hex>)  or as <public_key_hex>.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "",
+   "validate": {
+    "address": "",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Enter an address, or a public key as pk(<public_key_hex>) or <public_key_hex>.",
+   "normalize_destination": {
+    "text": ""
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Enter a public key as  pk(<public_key_hex>)  or as <public_key_hex>.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": " ",
+   "validate": {
+    "address": " ",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(",
+   "validate": {
+    "address": "pk(",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The public key is empty.",
+   "normalize_destination": {
+    "error": {
+     "message": "The public key is empty.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The public key is empty.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk()",
+   "validate": {
+    "address": "pk()",
+    "error": "The public key is empty.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "A public key is 33 bytes (66 hex digits, compressed) or 65 bytes (130 hex digits, uncompressed); this one has 1 bytes (2 digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "A public key is 33 bytes (66 hex digits, compressed) or 65 bytes (130 hex digits, uncompressed); this one has 1 bytes (2 digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is 33 bytes (66 hex digits, compressed) or 65 bytes (130 hex digits, uncompressed); this one has 1 bytes (2 digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(00)",
+   "validate": {
+    "address": "pk(00)",
+    "error": "A public key is 33 bytes (66 hex digits, compressed) or 65 bytes (130 hex digits, uncompressed); this one has 1 bytes (2 digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "That doesn't look like a valid address.",
+   "normalize_destination": {
+    "text": "0x0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0x0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "validate": {
+    "address": "0x0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "A public key has an even number of hex digits; this one has an odd number.",
+   "normalize_destination": {
+    "text": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179"
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key has an even number of hex digits; this one has an odd number.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179",
+   "validate": {
+    "address": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "A public key has an even number of hex digits; this one has an odd number.",
+   "normalize_destination": {
+    "text": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980"
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key has an even number of hex digits; this one has an odd number.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980",
+   "validate": {
+    "address": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817980",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+   "normalize_destination": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "g279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "validate": {
+    "address": "g279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "error": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "A 33-byte (compressed) public key must start with 02 or 03, this one starts with 05.",
+   "normalize_destination": {
+    "error": {
+     "message": "A 33-byte (compressed) public key must start with 02 or 03, this one starts with 05.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A 33-byte (compressed) public key must start with 02 or 03, this one starts with 05.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0579be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "validate": {
+    "address": "0579be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "error": "A 33-byte (compressed) public key must start with 02 or 03, this one starts with 05.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Hybrid public keys (prefix 06 / 07) are not accepted.",
+   "normalize_destination": {
+    "error": {
+     "message": "Hybrid public keys (prefix 06 / 07) are not accepted.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Hybrid public keys (prefix 06 / 07) are not accepted.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0679be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+   "validate": {
+    "address": "0679be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "error": "Hybrid public keys (prefix 06 / 07) are not accepted.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Hybrid public keys (prefix 06 / 07) are not accepted.",
+   "normalize_destination": {
+    "error": {
+     "message": "Hybrid public keys (prefix 06 / 07) are not accepted.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Hybrid public keys (prefix 06 / 07) are not accepted.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0779be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+   "validate": {
+    "address": "0779be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "error": "Hybrid public keys (prefix 06 / 07) are not accepted.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b9",
+   "validate": {
+    "address": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b9",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: its X coordinate is outside the curve's field.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: its X coordinate is outside the curve's field.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: its X coordinate is outside the curve's field.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "02fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+   "validate": {
+    "address": "02fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "error": "This is not a valid public key: its X coordinate is outside the curve's field.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: its X coordinate is outside the curve's field.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: its X coordinate is outside the curve's field.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: its X coordinate is outside the curve's field.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "03ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "validate": {
+    "address": "03ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "error": "This is not a valid public key: its X coordinate is outside the curve's field.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: its X coordinate is outside the curve's field.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: its X coordinate is outside the curve's field.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: its X coordinate is outside the curve's field.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+   "validate": {
+    "address": "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+    "error": "This is not a valid public key: its X coordinate is outside the curve's field.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+   "validate": {
+    "address": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b9",
+   "validate": {
+    "address": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b9",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(041fe1e5ef3fceb5c135ab7741333ce5a6e80d68167653f6b2b24bcbcfaaaff5070000000000000000000000000000000000000000000000000000000000000001)"
+   },
+   "parse_p2pk_input": {
+    "hex": "041fe1e5ef3fceb5c135ab7741333ce5a6e80d68167653f6b2b24bcbcfaaaff5070000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "script": "41041fe1e5ef3fceb5c135ab7741333ce5a6e80d68167653f6b2b24bcbcfaaaff5070000000000000000000000000000000000000000000000000000000000000001ac",
+   "text": "041fe1e5ef3fceb5c135ab7741333ce5a6e80d68167653f6b2b24bcbcfaaaff5070000000000000000000000000000000000000000000000000000000000000001",
+   "validate": {
+    "address": "pk(041fe1e5ef3fceb5c135ab7741333ce5a6e80d68167653f6b2b24bcbcfaaaff5070000000000000000000000000000000000000000000000000000000000000001)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "041fe1e5ef3fceb5c135ab7741333ce5a6e80d68167653f6b2b24bcbcfaaaff5070000000000000000000000000000000000000000000000000000000000000001",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04c8b492e17665b9e65e4a124661e1103f1aebfcc849dcd94f7688dcf149f6f4f20000000000000000000000000000000000000000000000000000000000000006)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04c8b492e17665b9e65e4a124661e1103f1aebfcc849dcd94f7688dcf149f6f4f20000000000000000000000000000000000000000000000000000000000000006"
+   },
+   "script": "4104c8b492e17665b9e65e4a124661e1103f1aebfcc849dcd94f7688dcf149f6f4f20000000000000000000000000000000000000000000000000000000000000006ac",
+   "text": "04c8b492e17665b9e65e4a124661e1103f1aebfcc849dcd94f7688dcf149f6f4f20000000000000000000000000000000000000000000000000000000000000006",
+   "validate": {
+    "address": "pk(04c8b492e17665b9e65e4a124661e1103f1aebfcc849dcd94f7688dcf149f6f4f20000000000000000000000000000000000000000000000000000000000000006)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04c8b492e17665b9e65e4a124661e1103f1aebfcc849dcd94f7688dcf149f6f4f20000000000000000000000000000000000000000000000000000000000000006",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "pk(04a95c7e1d4c5db1863b7c6fb26ac231479ff552c18707b69a9ac6bf9c3676f31b000000000000000000000000000000000000000000000000000000000000000b)"
+   },
+   "parse_p2pk_input": {
+    "hex": "04a95c7e1d4c5db1863b7c6fb26ac231479ff552c18707b69a9ac6bf9c3676f31b000000000000000000000000000000000000000000000000000000000000000b"
+   },
+   "script": "4104a95c7e1d4c5db1863b7c6fb26ac231479ff552c18707b69a9ac6bf9c3676f31b000000000000000000000000000000000000000000000000000000000000000bac",
+   "text": "04a95c7e1d4c5db1863b7c6fb26ac231479ff552c18707b69a9ac6bf9c3676f31b000000000000000000000000000000000000000000000000000000000000000b",
+   "validate": {
+    "address": "pk(04a95c7e1d4c5db1863b7c6fb26ac231479ff552c18707b69a9ac6bf9c3676f31b000000000000000000000000000000000000000000000000000000000000000b)",
+    "is_script": false,
+    "iscompressed": false,
+    "isvalid": true,
+    "pubkey": "04a95c7e1d4c5db1863b7c6fb26ac231479ff552c18707b69a9ac6bf9c3676f31b000000000000000000000000000000000000000000000000000000000000000b",
+    "type": "p2pk"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "041fe1e5ef3fceb5c135ab7741333ce5a6e80d68167653f6b2b24bcbcfaaaff507fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc30",
+   "validate": {
+    "address": "041fe1e5ef3fceb5c135ab7741333ce5a6e80d68167653f6b2b24bcbcfaaaff507fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc30",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "04c8b492e17665b9e65e4a124661e1103f1aebfcc849dcd94f7688dcf149f6f4f2fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc35",
+   "validate": {
+    "address": "04c8b492e17665b9e65e4a124661e1103f1aebfcc849dcd94f7688dcf149f6f4f2fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc35",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "04a95c7e1d4c5db1863b7c6fb26ac231479ff552c18707b69a9ac6bf9c3676f31bfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc3a",
+   "validate": {
+    "address": "04a95c7e1d4c5db1863b7c6fb26ac231479ff552c18707b69a9ac6bf9c3676f31bfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc3a",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "020000000000000000000000000000000000000000000000000000000000000000",
+   "validate": {
+    "address": "020000000000000000000000000000000000000000000000000000000000000000",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "020000000000000000000000000000000000000000000000000000000000000007",
+   "validate": {
+    "address": "020000000000000000000000000000000000000000000000000000000000000007",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+   "normalize_destination": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "020000000000000000000000000000000000000000000000000000000000000005",
+   "validate": {
+    "address": "020000000000000000000000000000000000000000000000000000000000000005",
+    "error": "This is not a valid public key: it is not a point on the secp256k1 curve.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Only a plain public key is allowed inside pk( ... ).",
+   "normalize_destination": {
+    "error": {
+     "message": "Only a plain public key is allowed inside pk( ... ).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Only a plain public key is allowed inside pk( ... ).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798))",
+   "validate": {
+    "address": "pk(pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798))",
+    "error": "Only a plain public key is allowed inside pk( ... ).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Only a plain public key is allowed inside pk( ... ).",
+   "normalize_destination": {
+    "error": {
+     "message": "Only a plain public key is allowed inside pk( ... ).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Only a plain public key is allowed inside pk( ... ).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798))",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798))",
+    "error": "Only a plain public key is allowed inside pk( ... ).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Only a plain public key is allowed inside pk( ... ).",
+   "normalize_destination": {
+    "error": {
+     "message": "Only a plain public key is allowed inside pk( ... ).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Only a plain public key is allowed inside pk( ... ).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk((0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798))",
+   "validate": {
+    "address": "pk((0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798))",
+    "error": "Only a plain public key is allowed inside pk( ... ).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "That doesn't look like a valid address.",
+   "normalize_destination": {
+    "text": "xpk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "xpk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+   "validate": {
+    "address": "xpk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+   "normalize_destination": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)x",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)x",
+    "error": "Write it as  pk(<public_key_hex>)  - lower-case  pk,  one pair of parentheses and nothing else inside.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+   "normalize_destination": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#qqqqqqqqq",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#qqqqqqqqq",
+    "error": "The checksum after '#' must be exactly 8 characters (letters and digits).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+   "normalize_destination": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)##qqqqqqqq",
+   "validate": {
+    "address": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)##qqqqqqqq",
+    "error": "The descriptor checksum is wrong: the text was mistyped or damaged.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb"
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": "76a914000000000000000000000000000000000000000088ac",
+   "text": "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb",
+   "validate": {
+    "address": "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb",
+    "hash160": "0000000000000000000000000000000000000000",
+    "is_script": false,
+    "isvalid": true,
+    "type": "p2pkh"
+   }
+  },
+  {
+   "destination_error": null,
+   "normalize_destination": {
+    "text": "tc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqp0lsrp"
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": "00140000000000000000000000000000000000000000",
+   "text": "tc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqp0lsrp",
+   "validate": {
+    "address": "tc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqp0lsrp",
+    "is_script": false,
+    "isvalid": true,
+    "type": "p2wpkh",
+    "witness_program": "0000000000000000000000000000000000000000",
+    "witness_version": 0
+   }
+  },
+  {
+   "destination_error": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+   "normalize_destination": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "validate": {
+    "address": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "error": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "A public key is 33 bytes (66 hex digits, compressed) or 65 bytes (130 hex digits, uncompressed); this one has 20 bytes (40 digits).",
+   "normalize_destination": {
+    "text": "abababababababababababababababababababab"
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is 33 bytes (66 hex digits, compressed) or 65 bytes (130 hex digits, uncompressed); this one has 20 bytes (40 digits).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "abababababababababababababababababababab",
+   "validate": {
+    "address": "abababababababababababababababababababab",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "A 33-byte (compressed) public key must start with 02 or 03, this one starts with 00.",
+   "normalize_destination": {
+    "error": {
+     "message": "A 33-byte (compressed) public key must start with 02 or 03, this one starts with 00.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A 33-byte (compressed) public key must start with 02 or 03, this one starts with 00.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "000000000000000000000000000000000000000000000000000000000000000000",
+   "validate": {
+    "address": "000000000000000000000000000000000000000000000000000000000000000000",
+    "error": "A 33-byte (compressed) public key must start with 02 or 03, this one starts with 00.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "A 65-byte (uncompressed) public key must start with 04, this one starts with 00.",
+   "normalize_destination": {
+    "error": {
+     "message": "A 65-byte (uncompressed) public key must start with 04, this one starts with 00.",
+     "type": "ValueError"
+    }
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A 65-byte (uncompressed) public key must start with 04, this one starts with 00.",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "validate": {
+    "address": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "error": "A 65-byte (uncompressed) public key must start with 04, this one starts with 00.",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  },
+  {
+   "destination_error": "That doesn't look like a valid address.",
+   "normalize_destination": {
+    "text": "not an address"
+   },
+   "parse_p2pk_input": {
+    "error": {
+     "message": "A public key is written in hexadecimal (digits 0-9 and letters a-f only).",
+     "type": "DescriptorError"
+    }
+   },
+   "script": null,
+   "text": "not an address",
+   "validate": {
+    "address": "not an address",
+    "is_script": false,
+    "isvalid": false,
+    "type": "unknown"
+   }
+  }
+ ],
+ "scripts": [
+  {
+   "back": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "script": "210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac",
+   "text": "pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)"
+  },
+  {
+   "back": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+   "key": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+   "script": "410479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8ac",
+   "text": "pk(0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8)"
+  },
+  {
+   "back": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+   "key": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+   "script": "2102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac",
+   "text": "pk(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)"
+  },
+  {
+   "back": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+   "key": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+   "script": "4104c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52aac",
+   "text": "pk(04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a)"
+  }
+ ]
+}

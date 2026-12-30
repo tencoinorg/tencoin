@@ -1,0 +1,25 @@
+# cargo-deny configuration. Run: cargo deny --locked check
+# The package itself is unpublished (publish = false) and declares `MIT OR Apache-2.0` (owner decision 2026-10-29); private crates are ignored by the check.
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# no advisory is ignored; add `ignore = ["RUSTSEC-..."]` only with a written reason
+
+[licenses]
+version = 2
+private = { ignore = true }
+confidence-threshold = 0.9
+allow = ["MIT", "Apache-2.0"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

@@ -1,0 +1,22 @@
+Tencoin Rust full node (tencoin-core)
+Copyright 2026-2027 A.Sh
+
+This product is licensed under either of
+  * the Apache License, Version 2.0 (see LICENSE-APACHE), or
+  * the MIT License (see LICENSE-MIT),
+at your option. SPDX: MIT OR Apache-2.0
+
+Patent notice
+-------------
+Conditional outputs (the output conditions C1..C5 of the Tencoin transaction
+format: time lock, hash lock, their combinations, and expiry) are a first for
+this blockchain, and the owner states that they are covered by a patent.
+The owner, A.Sh, will publish the patent information (including the
+identifying details) later. This notice does not contain any patent number
+and none must be inferred from it.
+
+This notice is informational. It is kept in this NOTICE file, outside the
+unmodified Apache License 2.0 text in LICENSE-APACHE. It does not change,
+add to, or limit the terms of either licence; in particular, the patent
+licence of section 3 of the Apache License 2.0 applies as written to anyone
+who uses this software under that licence.

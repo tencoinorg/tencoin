@@ -1,0 +1,26 @@
+{
+ "coins": 1,
+ "description": "UTXO set of a fresh reference node: the canonical Tencoin genesis coin only.",
+ "digest": "155478315ddff0b18b3e904846422c9a08c06ef499539943d0693cd518382849",
+ "format": "tencoin-utxo-digest-v1",
+ "name": "genesis_only",
+ "rows": [
+  {
+   "condition_flag": 0,
+   "expiry_time": null,
+   "height": 0,
+   "is_coinbase": true,
+   "lock_time": null,
+   "refund_script": null,
+   "script_pubkey": "0014318c6365a4e97b685f9750836cee4f2969c5be90",
+   "secret_hash": null,
+   "time_mode": null,
+   "txid": "9062f00e4f7f82af7efd5928cc0d50086700408fcba461c3d64f028d8f87ac97",
+   "value": 5000000000,
+   "vout": 0
+  }
+ ],
+ "tip_hash": "00000000076ee8d3147b9dda517f16d616ec44961f0c814460dcbfa47b3cc1cf",
+ "tip_height": 0,
+ "total_value": 5000000000
+}
