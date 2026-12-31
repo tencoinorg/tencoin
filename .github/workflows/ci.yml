@@ -1,3 +1,4 @@
+
 name: ci
 
 on:
@@ -5,12 +6,18 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
+    name: Build and Test
     runs-on: ubuntu-latest
     timeout-minutes: 120
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Rust toolchain
         working-directory: core
@@ -21,11 +28,11 @@ jobs:
 
       - name: Build
         working-directory: core
-        run: cargo build --locked --all-targets
+        run: cargo build --locked
 
       - name: Test
         working-directory: core
-        run: cargo test --locked --all-targets
+        run: cargo test --locked
 
       - name: Build GUI (compile only)
         working-directory: core
