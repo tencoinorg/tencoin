@@ -5,6 +5,10 @@
 #   * "Run workflow" in the Actions tab -> always a new release: v<version>, or
 #     if that exists v<version>-2, v<version>-3, ...
 #
+# Publishing uses the RELEASE_TOKEN secret when it is set, otherwise the
+# built-in token. RELEASE_TOKEN is a fine-grained token for this repository with
+# "Contents: read and write" and "Workflows: read and write".
+#
 # Existing releases are never edited or deleted.
 name: release
 
@@ -156,7 +160,7 @@ jobs:
 
       - name: Create the release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
           TAG: ${{ needs.plan.outputs.tag }}
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
@@ -164,4 +168,7 @@ jobs:
           if [[ "$TAG" != "v$VERSION" ]]; then
             title="$title (build ${TAG##*-})"
           fi
-          gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$title" --generate-notes
+          if ! gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$title" --generate-notes; then
+            echo "::error::Could not create release $TAG. On HTTP 403, set the RELEASE_TOKEN secret (see the top of this file) and check the tag rulesets."
+            exit 1
+          fi
