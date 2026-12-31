@@ -1,44 +1,30 @@
 # Tencoin (TEC)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Network Status](https://img.shields.io/badge/Network-Mainnet-green.svg)]()
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+[![Network](https://img.shields.io/badge/Network-Mainnet-green.svg)](#network-parameters)
+[![Latest release](https://img.shields.io/github/v/release/tencoinorg/tencoin)](https://github.com/tencoinorg/tencoin/releases/latest)
 
 **Tencoin (TEC)** is a decentralized peer-to-peer cryptocurrency that combines Bitcoin's proven UTXO architecture with native consensus-enforced conditional transactions.
 
 Tencoin enables secure value transfers, timelocks, hashlocks, refundable payments, and secret-based redemption directly at the transaction output level without requiring smart contracts, external execution environments, or trusted intermediaries.
 
-🌐 Official Website: https://tencoin.org
+🌐 Official website: https://tencoin.org
 
----
-
-## Whitepaper
-
-The official Tencoin Whitepaper is available here:
-
-📄 **[Tencoin Whitepaper](./whitepaper/tencoin.pdf)**
+📄 Whitepaper: **[Tencoin Whitepaper](./whitepaper/tencoin.pdf)**
 
 ---
 
 ## Table of Contents
 
-* Introduction
-* Network Parameters
-* Key Features
-* Technical Overview
-* Running a Node
-* Development Status
-* Contributing
-* License
-
----
-
-## Introduction
-
-Tencoin is a Proof-of-Work cryptocurrency designed for secure peer-to-peer electronic payments.
-
-The network uses a UTXO-based transaction model and extends traditional transaction functionality through Native Conditional Outputs, allowing spending conditions to be enforced directly by consensus rules.
-
-Unlike account-based smart contract platforms, Tencoin maintains a simple and deterministic validation model while supporting advanced transaction flows.
+* [Network Parameters](#network-parameters)
+* [Key Features](#key-features)
+* [Download](#download)
+* [Running a Node](#running-a-node)
+* [Building from Source](#building-from-source)
+* [Genesis Block](#genesis-block)
+* [Contributing](#contributing)
+* [Security](#security)
+* [License](#license)
 
 ---
 
@@ -49,9 +35,9 @@ Unlike account-based smart contract platforms, Tencoin maintains a simple and de
 | Ticker               | TEC                     |
 | Consensus            | Proof-of-Work (SHA-256) |
 | Maximum Supply       | 10,000,000 TEC          |
-| Block Time           | 5 Minutes               |
+| Block Time           | 5 minutes               |
 | Initial Block Reward | 50 TEC                  |
-| Halving Interval     | Every 100,000 Blocks    |
+| Halving Interval     | Every 100,000 blocks    |
 | Smallest Unit        | Teno                    |
 | P2P Port             | 10110                   |
 | RPC Port             | 10111                   |
@@ -62,167 +48,141 @@ Unlike account-based smart contract platforms, Tencoin maintains a simple and de
 
 ### Native Conditional Outputs
 
-Tencoin introduces consensus-enforced conditional outputs that allow coins to be spent only when predefined conditions are satisfied.
+Coins can be spent only when predefined conditions are satisfied. Supported transaction types include:
 
-Supported transaction types include:
-
-* Standard UTXO Transfers
-* Timelock Outputs
-* Hashlock Outputs
-* Refundable Transfers
-* Secret-Code Protected Payments
+* Standard UTXO transfers
+* Timelock outputs
+* Hashlock outputs
+* Refundable transfers
+* Secret-code protected payments
 
 All conditions are validated by every full node and enforced by consensus.
 
----
-
 ### Proof-of-Work Security
 
-Tencoin uses SHA-256 Proof-of-Work consensus.
-
-Blocks are secured through computational work, and the valid chain with the greatest cumulative proof-of-work is considered authoritative by the network.
-
----
+Blocks are secured through SHA-256 Proof-of-Work. The valid chain with the greatest cumulative work is the authoritative one.
 
 ### UTXO-Based Architecture
 
-Tencoin follows the UTXO model pioneered by Bitcoin.
-
-This approach provides:
-
-* Deterministic validation
-* Transparent ownership tracking
-* Efficient transaction verification
-* Simplified payment verification (SPV)
-
----
-
-### Peer-to-Peer Network
-
-Nodes communicate through a decentralized peer-to-peer network.
-
-The network is designed to operate without central coordination while maintaining consensus through Proof-of-Work.
-
-Mainnet ports:
-
-* P2P: `10110`
-* RPC: `10111`
-
----
+Tencoin follows the UTXO model pioneered by Bitcoin, which gives deterministic validation, transparent ownership tracking and efficient transaction verification.
 
 ### JSON-RPC Interface
 
-Tencoin provides a JSON-RPC interface for:
-
-* Wallet software
-* Blockchain explorers
-* Monitoring tools
-* Application integrations
-* Node management
+A JSON-RPC interface is available for wallet software, block explorers, monitoring tools, application integrations and node management.
 
 ---
 
-## Technical Overview
+## Download
 
-### Transaction Model
+Ready-made builds are on the [Releases page](https://github.com/tencoinorg/tencoin/releases/latest):
 
-Transactions consume existing UTXOs and create new outputs.
+* **Windows 10/11 (64-bit):** `tencoin-core-<version>-win64-setup.exe`
+* **Linux (x86_64):** `tencoin-core-<version>-linux-x86_64.tar.gz`
 
-Each output may contain:
+To verify a download, compare its SHA-256 hash with the `SHA256SUMS` file of the same release:
 
-* Standard ownership conditions
-* Timelock conditions
-* Hashlock conditions
-* Refund rules
-* Additional consensus-supported constraints
-
-Outputs that fail validation requirements cannot be spent.
-
----
-
-### Consensus Validation
-
-Every fully validating node independently verifies:
-
-* Proof-of-Work
-* Block structure
-* Transaction validity
-* UTXO availability
-* Conditional output requirements
-* Consensus rules
-
-Invalid blocks are rejected by the network.
-
----
-
-### Monetary Policy
-
-Tencoin has a fixed maximum supply of:
-
-**10,000,000 TEC**
-
-New coins are introduced through block rewards and distributed to miners.
-
-The block subsidy begins at:
-
-**50 TEC per block**
-
-and is reduced by half every:
-
-**100,000 blocks**
+* Windows: `Get-FileHash <file>`
+* Linux: `sha256sum <file>`
 
 ---
 
 ## Running a Node
 
-### Requirements
+| Program       | Purpose                                              |
+| ------------- | ---------------------------------------------------- |
+| `tencoin-qt`  | Graphical wallet with a built-in full node           |
+| `tencoind`    | Full node without a graphical interface (for servers) |
+| `tencoin-cli` | Command-line JSON-RPC client                         |
 
-* Rust (stable toolchain) and Cargo — install via [rustup](https://rustup.rs)
-* Linux, Windows, or macOS
+On a desktop, start **Tencoin Core** (`tencoin-qt`). The node runs inside the wallet.
 
-### Clone Repository
+On a server:
+
+```bash
+./tencoind
+```
+
+Then, in another terminal:
+
+```bash
+./tencoin-cli getblockchaininfo
+```
+
+Do not run `tencoind` and `tencoin-qt` at the same time on the same data directory.
+
+| Operating system | Data directory       |
+| ---------------- | -------------------- |
+| Windows          | `%APPDATA%\Tencoin`  |
+| Linux            | `~/.tencoin`         |
+
+**Back up your wallet and recovery phrase.**
+
+---
+
+## Building from Source
+
+The source code of Tencoin Core is in the [`core`](./core) directory. The Rust toolchain is pinned in `core/rust-toolchain.toml`, and [rustup](https://rustup.rs) installs it automatically.
 
 ```bash
 git clone https://github.com/tencoinorg/tencoin.git
-cd tencoin/tencoin-core
+cd tencoin/core
 ```
 
-### Build
+### Windows
 
-```bash
-cargo build --release
-```
-
-### Run Tencoin Node
-
-```bash
-cargo run --release
-```
-
-or run the compiled binary directly:
-
-```bash
-./target/release/tencoin-core
-```
-
-On Windows:
+Install [Git](https://git-scm.com/download/win), [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (with **Desktop development with C++**) and [rustup](https://rustup.rs), then run:
 
 ```powershell
-.\target\release\tencoin-core.exe
+cargo build --release --features gui
+```
+
+The programs are created in `target\release\`.
+
+### Linux (Debian / Ubuntu)
+
+```bash
+sudo apt install build-essential curl git libx11-dev libxcb1-dev libxkbcommon-dev libgl1-mesa-dev
+cargo build --release --features gui
+```
+
+The programs are created in `target/release/`.
+
+To build only the node and the command-line client, leave out `--features gui`.
+
+Installer and archive scripts, tests and benchmarks are described in [core/README.md](./core/README.md).
+
+---
+
+## Genesis Block
+
+As in Bitcoin, the outputs of the genesis block are not part of the UTXO set and can never be spent.
+
+Signed information about the genesis block is in [genesis_block.md](./genesis_block.md). To check its signature:
+
+```bash
+gpg --import KEYS.asc
+gpg --verify genesis_block.md.sig genesis_block.md
 ```
 
 ---
 
 ## Contributing
 
-Contributions, code reviews, bug reports, testing, and protocol discussions are welcome.
+Contributions, code reviews, bug reports, testing and protocol discussions are welcome. Please open an issue or submit a pull request.
 
-Please open an issue or submit a pull request to participate in development.
+## Security
+
+Please report vulnerabilities privately through the [Security tab](https://github.com/tencoinorg/tencoin/security), not in a public issue.
 
 ---
 
 ## License
 
-Released under the MIT License.
+Tencoin Core is dual-licensed under either of the following, at your option:
 
-See the LICENSE file for details.
+* [Apache License, Version 2.0](./core/LICENSE-APACHE)
+* [MIT License](./core/LICENSE-MIT)
+
+SPDX-License-Identifier: `MIT OR Apache-2.0`
+
+See [NOTICE](./core/NOTICE) for additional notices.
