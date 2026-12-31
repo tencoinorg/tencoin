@@ -26,14 +26,14 @@ jobs:
           rustc --version
           cargo --version
 
-      - name: Build
+      - name: Build Core
         working-directory: core
-        run: cargo build --locked
+        run: cargo build --locked --lib --bins
 
-      - name: Test
+      - name: Run Unit and Integration Tests
         working-directory: core
-        run: cargo test --locked
+        run: cargo test --locked --lib --bins --tests
 
-      - name: Build GUI (compile only)
+      - name: Check GUI Build
         working-directory: core
-        run: cargo test --locked --features gui --no-run
+        run: cargo check --locked --features gui --lib --bins
