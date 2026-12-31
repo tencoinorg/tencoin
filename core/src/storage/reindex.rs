@@ -263,6 +263,11 @@ pub fn reindex(
                 "a block that parsed before does not parse now: {e}"
             ))
         })?;
+        if !crate::consensus::guard::witness_committed(&block, u64::try_from(height).unwrap_or(u64::MAX)) {
+            return Err(ReindexError::Refused(format!(
+                "the block at height {height} has a missing or wrong witness commitment"
+            )));
+        }
         store.write_block(
             &block,
             raw,

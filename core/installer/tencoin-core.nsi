@@ -12,7 +12,7 @@ SetCompressor /SOLID lzma
 RequestExecutionLevel admin
 
 !define NAME      "Tencoin Core"
-!define VERSION   "1.0.0"
+!define VERSION   "1.0.1"
 !define PUBLISHER "A.Sh"
 !define URL       "https://tencoin.org"
 !define RELEASE   "..\target\release"

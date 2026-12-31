@@ -30,6 +30,7 @@ use super::fault::Faults;
 use super::metrics;
 use super::undo::{decode_undo, encode_undo};
 use crate::consensus::block::Block;
+use crate::consensus::guard::{not_mutated, time_not_too_far};
 use crate::consensus::sigcheck::{resolve_par, DeferredCheck, SigPool};
 use crate::consensus::validation::{validate_block, validate_block_deferred, HeaderInfo, HeaderView, ParentInfo};
 use std::path::{Path, PathBuf};
@@ -588,6 +589,9 @@ impl StorageNode {
                 break;
             }
             let height = tip.height.saturating_add(1).saturating_add(k as u64);
+            if !time_not_too_far(block.header.timestamp) || !not_mutated(block, height) {
+                break;
+            }
             let started = std::time::Instant::now();
             let verdict = {
                 let headers = RunHeaders { node: self, base, pending: &pending_headers };
@@ -877,6 +881,17 @@ impl StorageNode {
         if !structure_ok {
             return Ok(SubmitOutcome::Rejected(
                 "not structurally valid (proof of work, merkle root or coinbase)".into(),
+            ));
+        }
+        // checked before anything is stored, so a refused copy never marks this block hash as failed
+        if !time_not_too_far(block.header.timestamp) {
+            return Ok(SubmitOutcome::Rejected(
+                "the timestamp is too far in the future".into(),
+            ));
+        }
+        if !not_mutated(block, parent.height.saturating_add(1)) {
+            return Ok(SubmitOutcome::Rejected(
+                "mutated block: witness commitment or repeated transaction".into(),
             ));
         }
         let mut report = ReorgReport::default();

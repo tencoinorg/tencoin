@@ -27,6 +27,7 @@ pub mod sigcheck;
 pub mod error;
 pub mod expiry;
 pub mod genesis;
+pub mod guard;
 pub mod hash;
 pub mod merkle;
 pub mod params;

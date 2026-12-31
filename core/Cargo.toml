@@ -1,7 +1,7 @@
 # Exact dependency pins; Cargo.lock is committed and CI builds with --locked.
 [package]
 name = "tencoin-core"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 rust-version = "1.97.0"
 authors = ["A.Sh"]

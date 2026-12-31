@@ -11,7 +11,7 @@ use super::json::{dumps, loads, JsonValue, Utext};
 use super::textfmt::to_text;
 use std::io::{Read, Write};
 
-pub const NODE_VERSION: &str = "1.0.0";
+pub const NODE_VERSION: &str = "1.0.1";
 
 fn cps(s: &str) -> Utext {
     s.chars().map(u32::from).collect()

@@ -10,6 +10,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use num_bigint::BigUint;
 
 use super::block::{Block, BlockHeader};
+use super::guard::witness_committed;
 use super::difficulty::{check_chain_difficulty, meets_minimum_difficulty};
 use super::merkle::merkle_root;
 use super::params::{
@@ -739,6 +740,12 @@ fn validate_block_inner(
     // Parent / child inside the block. `position` is where every transaction sits; `earlier` holds the transactions in front of
     // the one being checked, the coinbase included. Below the activation height the whole block is the lookup set; the mainnet
     // height is 0, so that branch is never taken.
+    if main_chain && !witness_committed(block, height) {
+        return Err(Rejection::Exception {
+            class: "WitnessCommitment".to_string(),
+            message: "the witness commitment is missing or wrong".to_string(),
+        });
+    }
     let enforce_order = height
         .checked_sub(PARENT_BEFORE_CHILD_ACTIVATION_HEIGHT)
         .is_some();

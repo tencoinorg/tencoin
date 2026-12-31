@@ -16,7 +16,7 @@ use std::net::{TcpStream, ToSocketAddrs};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-pub const CLI_VERSION: &str = "1.0.0";
+pub const CLI_VERSION: &str = "1.0.1";
 pub const DEFAULT_RPC_PORT: u16 = 10111;
 pub const DEFAULT_HOST: &str = "127.0.0.1";
 pub const DEFAULT_TIMEOUT: u32 = 900;

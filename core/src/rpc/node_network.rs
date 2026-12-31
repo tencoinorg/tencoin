@@ -44,7 +44,7 @@ pub const CONFIG_KEYS: [(&str, u64); 8] = [
     ("service_p2p_v2", 1 << 13),
 ];
 
-const USER_AGENT: &str = "/Tencoin:1.0.0/";
+const USER_AGENT: &str = "/Tencoin:1.0.1/";
 const PROTOCOL_VERSION: i64 = 2;
 const DEFAULT_P2P_PORT: i64 = 10_110;
 
